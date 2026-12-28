@@ -4,7 +4,7 @@ import path from "path";
 const seiten = fs.readdirSync("_site", { recursive: true }).filter(f => f.endsWith(".html"));
 let kaputt = 0;
 for (const f of seiten) for (const [, ziel] of fs.readFileSync("_site/" + f, "utf8").matchAll(/(?:href|src)="([^"]+)"/g)) {
-  if (/^https:/.test(ziel)) continue;
+  if (/^(https|tel|mailto):/.test(ziel)) continue;
   const [datei, marke] = ziel.split("#"), p = path.join("_site", datei ? path.join(path.dirname(f), datei) : f);
   if (!fs.existsSync(p) || (marke && !fs.readFileSync(p, "utf8").includes(`id="${marke}"`))) { console.error(`${f}: ${ziel} führt ins Leere`); kaputt++; }
 }

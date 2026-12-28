@@ -1,12 +1,13 @@
 // Baut alle Seiten aus _themen/*.json und _quellen.json nach _site/: node _bauen.mjs
-// Name und Anschrift kommen aus der Umgebungsvariable IMPRESSUM, je Zeile eine Angabe: Name, Straße, Ort, wenn gewünscht E-Mail.
+// Name und Anschrift kommen aus der Umgebungsvariable IMPRESSUM, je Zeile eine Angabe: Name, Straße, Ort, dazu E-Mail und Telefon in beliebiger Reihenfolge.
 // Sie werden nie ausgegeben. Ohne sie bleiben im Impressum leere Felder, mit --fertig bricht der Bau dann ab.
 import fs from "fs";
 const lies = f => JSON.parse(fs.readFileSync(f, "utf8"));
-const Q = lies("_quellen.json"), themen = lies("_reihenfolge.json").map(s => lies(`_themen/${s}.json`));
+const Q = lies("_quellen.json"), H = lies("_hilfe.json"), themen = lies("_reihenfolge.json").map(s => lies(`_themen/${s}.json`));
 const zeilen = (process.env.IMPRESSUM || "").split(/\r?\n/).map(z => z.trim()).filter(Boolean);
-const mail = zeilen.find(z => z.includes("@")), angaben = zeilen.filter(z => z != mail);
-const imp = angaben.length >= 3 && /^\d{5}\s+\S/.test(angaben.at(-1)) ? { name: angaben[0], anschrift: angaben.slice(1), mail } : null;
+const mail = zeilen.find(z => z.includes("@"))?.replace(/^e-?mail:?\s*/i, ""), tel = zeilen.map(z => z.replace(/^(tel\S*|mobil):?\s*/i, "")).find(z => /^[+0][\d\s/()-]{6,}$/.test(z));
+const angaben = zeilen.filter(z => !z.includes("@") && !(tel && z.endsWith(tel)));
+const imp = angaben.length >= 3 && /^\d{5}\s+\S/.test(angaben.at(-1)) ? { name: angaben[0], anschrift: angaben.slice(1), mail, tel } : null;
 if (!imp) {
   const text = "Das Impressum fehlt oder ist unvollständig: Name, Straße und PLZ mit Ort gehören je in eine eigene Zeile des Secrets IMPRESSUM.";
   if (process.argv.includes("--fertig")) { console.error(text); process.exit(1); }
@@ -17,8 +18,8 @@ fs.mkdirSync("_site/en", { recursive: true });
 for (const d of ["bilder", "schrift", "stil.css"]) fs.cpSync(d, "_site/" + d, { recursive: true });
 const h = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const W = {
-  de: { start: "Quellen zu den Videos", intro: "Welches Video hast du gesehen? Tipp auf das Bild, dann siehst du, worauf es sich stützt.", quellen: "Quellen", aussagen: "Welche Aussage woher stammt", wissen: "Gut zu wissen", weitere: "Zum Weiterlesen, im Video nicht genannt", alle: "Andere Videos", video: "Video auf TikTok ansehen", rat: "Die Videos und diese Seite informieren. Sie ersetzen keine Diagnose und keine Behandlung.", ki: "Texte und Bilder dieser Seite sind mit Hilfe von KI entstanden.", imp: "Impressum", dat: "Datenschutz", bar: "Barrierefreiheit", zum: "Zum Inhalt springen", andere: "English", quelle: "Quelle", von: "Im Original", kanal: "@tuschkopf auf TikTok", titel: "Tuschkopf: Quellen" },
-  en: { start: "Sources for the videos", intro: "Which video did you see? Tap the picture to see what it is based on.", quellen: "Sources", aussagen: "Where each statement comes from", wissen: "Good to know", weitere: "Further reading, not named in the video", alle: "Other videos", video: "Watch the video on TikTok", rat: "The videos and this page are for information. They do not replace a diagnosis or treatment.", ki: "The texts and pictures on this site were made with the help of AI.", imp: "Legal notice (German)", dat: "Privacy (German)", bar: "Accessibility", zum: "Skip to content", andere: "Deutsch", quelle: "Source", von: "In the original", kanal: "@tuschkopf on TikTok", titel: "Tuschkopf: sources" }
+  de: { start: "Quellen zu den Videos", intro: "Welches Video hast du gesehen? Tipp auf das Bild, dann siehst du, worauf es sich stützt.", quellen: "Quellen", aussagen: "Welche Aussage woher stammt", wissen: "Gut zu wissen", weitere: "Zum Weiterlesen, im Video nicht genannt", alle: "Andere Videos", video: "Video auf TikTok ansehen", rat: "Die Videos und diese Seite informieren. Sie ersetzen keine Diagnose und keine Behandlung.", ki: "Texte und Bilder dieser Seite sind mit Hilfe von KI entstanden.", imp: "Impressum", dat: "Datenschutz", bar: "Barrierefreiheit", hilfe: "Hilfe finden", akut: "Dir geht es gerade nicht gut?", akut2: "Hier findest du sofort jemanden, der hilft.", zum: "Zum Inhalt springen", andere: "English", quelle: "Quelle", von: "Im Original", kanal: "@tuschkopf auf TikTok", titel: "Tuschkopf: Quellen" },
+  en: { start: "Sources for the videos", intro: "Which video did you see? Tap the picture to see what it is based on.", quellen: "Sources", aussagen: "Where each statement comes from", wissen: "Good to know", weitere: "Further reading, not named in the video", alle: "Other videos", video: "Watch the video on TikTok", rat: "The videos and this page are for information. They do not replace a diagnosis or treatment.", ki: "The texts and pictures on this site were made with the help of AI.", imp: "Legal notice (German)", dat: "Privacy (German)", bar: "Accessibility", hilfe: "Get help", akut: "Not feeling well right now?", akut2: "Find someone who can help right away.", zum: "Skip to content", andere: "Deutsch", quelle: "Source", von: "In the original", kanal: "@tuschkopf on TikTok", titel: "Tuschkopf: sources" }
 };
 // Nur eigene Bilder, Schriften und Stile. Skripte, Formulare, Einbettungen und fremde Server sperrt der Browser.
 const CSP = "default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'";
@@ -42,13 +43,13 @@ const seite = (L, datei, titel, text, kopf, inhalt) => {
 </head>
 <body>
 <a class="sprung" href="#inhalt">${w.zum}</a>
-<header><a class="marke" href="index.html"><img src="${r}bilder/mond.webp" alt="" width="42" height="42">Tuschkopf</a>${nurDe ? "" : `<a href="${o}${datei}" lang="${A}" hreflang="${A}">${w.andere}</a>`}</header>
+<header><a class="marke" href="index.html"><img src="${r}bilder/mond.webp" alt="" width="42" height="42">Tuschkopf</a><nav aria-label="${L == "de" ? "Hilfe und Sprache" : "Help and language"}"><a class="knopf" href="hilfe.html"${datei == "hilfe.html" ? ' aria-current="page"' : ""}>${w.hilfe}</a>${nurDe ? "" : `<a href="${o}${datei}" lang="${A}" hreflang="${A}">${w.andere}</a>`}</nav></header>
 <main id="inhalt" tabindex="-1">
 ${kopf}
 ${inhalt}
 </main>
 <footer>
-<p>${w.rat}</p>
+${datei == "hilfe.html" ? "" : `<p class="akut"><strong>${w.akut}</strong> <a href="hilfe.html">${w.akut2}</a></p>\n`}<p>${w.rat}</p>
 <p>${w.ki}</p>
 <nav aria-label="${L == "de" ? "Rechtliches und Kanal" : "Legal and channel"}"><a href="https://www.tiktok.com/@tuschkopf">${w.kanal}</a><a href="barrierefreiheit.html">${w.bar}</a><a href="${r}impressum.html"${L == "en" ? ' hreflang="de"' : ""}>${w.imp}</a><a href="${r}datenschutz.html"${L == "en" ? ' hreflang="de"' : ""}>${w.dat}</a></nav>
 </footer>
@@ -95,6 +96,30 @@ ${t.wissen.map(a => `<p>${h(a[L])}${a.q ? ` (${ref(a.q)})` : ""}</p>`).join("\n"
 ${karten(themen.filter(x => x != t), L, true)}</nav>`);
   }
 }
+// Hilfeseite. Jede Nummer steht in _hilfe.json und muss beim Anbieter geprüft sein.
+const T = {
+  de: { titel: "Hilfe finden", satz: "Du musst da nicht allein durch. Hier findest du die richtige Stelle.", not: "Lebensgefahr?", notText: "Wenn jemand in Gefahr ist oder du dir gerade etwas antun könntest: Ruf sofort an oder geh in die nächste psychiatrische Klinik.", ruf: "112 anrufen", pol: "110 Polizei", nora: "Du kannst nicht sprechen? Mit der Notruf-App nora schreibst du dem Notruf. Richte sie am besten vorher ein.", wohin: "Was brauchst du?", stand: "Alle Nummern und Zeiten wurden zuletzt am DATUM bei den Anbietern oder auf amtlichen Seiten nachgelesen. Ohne andere Angabe gelten sie für Deutschland.", fehler: "Stimmt etwas nicht mehr? Schreib mir bitte auf", anrufen: "anrufen" },
+  en: { titel: "Get help", satz: "You do not have to go through this alone. Here is where to turn, mostly in Germany.", not: "Life in danger?", notText: "If someone is in danger or you might harm yourself right now: call immediately or go to the nearest psychiatric hospital.", ruf: "Call 112", pol: "110 Police", nora: "You cannot speak? With the emergency app nora you can text the emergency services in Germany. It is best to set it up beforehand.", wohin: "What do you need?", stand: "All numbers and times were last read on DATUM on the providers' own or official websites. Unless stated otherwise they are for Germany.", fehler: "Something no longer correct? Please write to me on", anrufen: "call" }
+};
+const waehle = n => "tel:" + n.replace(/\D/g, "");
+for (const L of ["de", "en"]) {
+  const t = T[L], i = L == "de" ? 1 : 2, x = v => h(typeof v == "string" ? v : v[L]);
+  seite(L, "hilfe.html", t.titel + " · Tuschkopf", t.satz, `<div class="breit"><h1>${t.titel}</h1>
+<p class="satz">${t.satz}</p>
+<section class="not" aria-labelledby="not"><h2 id="not">${t.not}</h2>
+<p>${t.notText}</p>
+<p class="rufe"><a class="ruf" href="tel:112">${t.ruf}</a><a class="ruf zwei" href="tel:110">${t.pol}</a></p>
+<p class="klein">${t.nora.replace("nora", `<a href="https://www.nora-notruf.de/">nora</a>`)}</p></section></div>`, `<div class="blatt">
+<nav class="wahl" aria-label="${t.wohin}"><h2>${t.wohin}</h2><ul role="list">
+${H.gruppen.map(g => `<li><a href="#${g.id}">${x(g)}</a></li>`).join("\n")}
+</ul></nav>
+${H.gruppen.map(g => `<section id="${g.id}"><h2>${x(g)}</h2>
+<ul role="list" class="stellen">
+${g.stellen.filter(s => !s.nur || s.nur == L).map(s => `<li><h3>${x(s.name)}</h3>${s.nummern.length ? `<p class="nummern">${s.nummern.map(n => `<a href="${waehle(n)}">${h(n)}</a>`).join(" ")}</p>` : ""}<p class="wer">${x(s.zeit)}</p><p>${x(s.text)}</p>${s.links.length ? `<p class="wege">${s.links.map(l => `<a href="${h(l[0])}">${h(l[i])}<span class="nurton"> (${x(s.name)})</span></a>`).join(" ")}</p>` : ""}</li>`).join("\n")}
+</ul></section>`).join("\n")}
+<p class="stand">${t.stand.replace("DATUM", H.stand[L])} ${t.fehler} <a href="https://www.tiktok.com/@tuschkopf">TikTok</a>.</p>
+</div>`);
+}
 const barrieren = {
   de: `<p>Diese Seite soll für alle nutzbar sein. Maßstab sind die Richtlinien WCAG 2.2, Stufe AA.</p>
 <h2>Was geprüft ist</h2>
@@ -115,9 +140,13 @@ for (const L of ["de", "en"]) seite(L, "barrierefreiheit.html", W[L].bar + " · 
 ${barrieren[L]}</div></div>`);
 const leer = s => `<mark>${s}</mark>`;
 seite("de", "impressum.html", "Impressum · Tuschkopf", "Impressum", `<div class="breit"><h1>Impressum</h1></div>`, `<div class="blatt"><div class="text">
+<h2>Angaben nach ${imp?.mail ? "§ 5 DDG und " : ""}§ 18 Abs. 1 MStV</h2>
 <p>${imp ? h(imp.name) : leer("Vor- und Nachname")}<br>${imp ? imp.anschrift.map(h).join("<br>") : leer("Straße und Hausnummer") + "<br>" + leer("PLZ und Ort")}</p>
-${imp?.mail ? `<p>E-Mail: ${h(imp.mail)}</p>` : imp ? "" : `<p>E-Mail: ${leer("Adresse, bisher freiwillig")}</p>`}
-<p>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV ist die oben genannte Person, Anschrift wie oben.</p>
+${imp?.mail || imp?.tel || !imp ? `<h2>Kontakt</h2>
+<p>${[imp ? imp.mail && `E-Mail: <a href="mailto:${h(imp.mail)}">${h(imp.mail)}</a>` : `E-Mail: ${leer("Adresse")}`, imp?.tel && `Telefon: <a href="tel:${imp.tel.replace(/[^+\d]/g, "")}">${h(imp.tel)}</a>`].filter(Boolean).join("<br>")}</p>` : ""}
+<h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
+<p>${imp ? h(imp.name) : leer("Vor- und Nachname")}, Anschrift wie oben</p>
+<h2>Geltungsbereich</h2>
 <p>Dieses Impressum gilt auch für den TikTok-Kanal <a href="https://www.tiktok.com/@tuschkopf">@tuschkopf</a>.</p></div></div>`);
 seite("de", "datenschutz.html", "Datenschutz · Tuschkopf", "Datenschutz", `<div class="breit"><h1>Datenschutz</h1></div>`, `<div class="blatt"><div class="text">
 <p>Diese Seite setzt keine Cookies, zählt keine Besuche und lädt nichts von fremden Servern nach, auch keine Schriften. Es gibt kein Formular und kein Konto. Verantwortlich ist die im <a href="impressum.html">Impressum</a> genannte Person, dort steht auch die Anschrift für Anfragen.</p>
