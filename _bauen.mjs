@@ -37,7 +37,7 @@ const seite = (L, datei, titel, text, kopf, inhalt) => {
 <meta name="description" content="${h(text)}">${datei == "impressum.html" ? '\n<meta name="robots" content="noindex">' : ""}
 <meta property="og:title" content="${h(titel)}">
 <meta property="og:description" content="${h(text)}">
-<meta property="og:image" content="https://tuschkopf.github.io/bilder/vorschau.jpg">
+<meta property="og:image" content="https://tuschkopf.lunnoki.de/bilder/vorschau.jpg">
 <link rel="icon" href="${r}bilder/icon.png">
 <link rel="stylesheet" href="${r}stil.css">
 </head>
