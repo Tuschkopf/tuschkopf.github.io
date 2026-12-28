@@ -30,9 +30,9 @@ main>.breit:first-child{padding-block:18px 34px}
 ul,ol{list-style:none;margin:0;padding:0}
 .videos img,.kopf img{display:block;width:100%;height:auto}
 .videos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px;margin:26px -8px 0}
-.videos a{display:block;text-decoration:none;text-align:center}
-.videos span{display:block;font:clamp(20px,2.6vw,28px)/1.15 var(--titel);font-feature-settings:"liga" 0,"clig" 0,"dlig" 0,"calt" 0;margin-top:4px}
-.videos a:hover span{text-decoration:underline 2px var(--gold);text-underline-offset:.2em}
+.videos a{display:flex;flex-direction:column-reverse;text-decoration:none;text-align:center}
+.videos span,.videos h2{display:block;margin-bottom:0;font:clamp(20px,2.6vw,28px)/1.15 var(--titel);font-feature-settings:"liga" 0,"clig" 0,"dlig" 0,"calt" 0;margin-top:4px}
+.videos a:hover span,.videos a:hover h2{text-decoration:underline 2px var(--gold);text-underline-offset:.2em}
 .kopf img{max-width:420px;margin:auto}
 .kopf h1{margin-top:8px}
 .knopf{display:inline-flex;align-items:center;min-height:48px;padding:8px 22px;margin-top:20px;background:var(--gold);color:var(--nacht);text-decoration:none;border-radius:24px;font-weight:700}

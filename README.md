@@ -36,3 +36,5 @@ Die Seite informiert. Sie ersetzt keine Diagnose und keine Behandlung.
 ## Schriften
 
 Alegreya Sans und „Tuschkopf Titel“, beide unter der SIL Open Font License 1.1, die Lizenztexte liegen in `schrift/`. „Tuschkopf Titel“ ist eine verkleinerte Fassung der Schrift von Alejandro Inler. Sie heißt anders, weil die Lizenz den ursprünglichen Namen für geänderte Fassungen nicht erlaubt.
+
+[Impressum](https://tuschkopf.lunnoki.de/impressum.html) · [Datenschutz](https://tuschkopf.lunnoki.de/datenschutz.html)
