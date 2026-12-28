@@ -15,7 +15,8 @@
    "de": "gesund.bund.de, Bundesministerium für Gesundheit, Stand Oktober 2022",
    "en": "gesund.bund.de, German Federal Ministry of Health, as of October 2022. In German"
   },
-  "link": "https://gesund.bund.de/adhs"
+  "link": "https://gesund.bund.de/adhs",
+  "sprache": "de"
  },
  "gesundheitgv": {
   "kurz": "gesundheit.gv.at",
@@ -24,7 +25,8 @@
    "de": "Gesundheitsportal Österreich",
    "en": "Austrian public health portal. In German"
   },
-  "link": "https://www.gesundheit.gv.at/krankheiten/psyche/adhs/erwachsene.html"
+  "link": "https://www.gesundheit.gv.at/krankheiten/psyche/adhs/erwachsene.html",
+  "sprache": "de"
  },
  "faraone": {
   "kurz": "Faraone et al. 2021",
