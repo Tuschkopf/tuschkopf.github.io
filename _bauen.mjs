@@ -20,8 +20,8 @@ const h = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>
 // Persönliche Angaben als Zeichencodes: Browser und Screenreader lesen normalen Text, einfache Adresssammler finden im Quelltext nichts.
 const v = s => [...s].map(c => `&#${c.codePointAt(0)};`).join("");
 const W = {
-  de: { start: "Quellen zu den Videos", intro: "Welches Video hast du gesehen? Tipp auf das Bild, dann siehst du, worauf es sich stützt.", quellen: "Quellen", aussagen: "Welche Aussage woher stammt", wissen: "Gut zu wissen", weitere: "Zum Weiterlesen, im Video nicht genannt", alle: "Andere Videos", video: "Video auf TikTok ansehen", rat: "Die Videos und diese Seite informieren. Sie ersetzen keine Diagnose und keine Behandlung.", ki: "Texte und Bilder dieser Seite sind mit Hilfe von KI entstanden.", imp: "Impressum", dat: "Datenschutz", bar: "Barrierefreiheit", hilfe: "Hilfe finden", akut: "Dir geht es gerade nicht gut?", akut2: "Hier findest du sofort jemanden, der hilft.", zum: "Zum Inhalt springen", andere: "English", quelle: "Quelle", von: "Im Original", kanal: "@tuschkopf auf TikTok", titel: "Tuschkopf: Quellen" },
-  en: { start: "Sources for the videos", intro: "Which video did you see? Tap the picture to see what it is based on.", quellen: "Sources", aussagen: "Where each statement comes from", wissen: "Good to know", weitere: "Further reading, not named in the video", alle: "Other videos", video: "Watch the video on TikTok", rat: "The videos and this page are for information. They do not replace a diagnosis or treatment.", ki: "The texts and pictures on this site were made with the help of AI.", imp: "Legal notice (German)", dat: "Privacy (German)", bar: "Accessibility", hilfe: "Get help", akut: "Not feeling well right now?", akut2: "Find someone who can help right away.", zum: "Skip to content", andere: "Deutsch", quelle: "Source", von: "In the original", kanal: "@tuschkopf on TikTok", titel: "Tuschkopf: sources" }
+  de: { start: "Quellen zu den Videos", intro: "Welches Video hast du gesehen? Tipp auf das Bild, dann siehst du, worauf es sich stützt.", quellen: "Quellen", aussagen: "Welche Aussage woher stammt", wissen: "Gut zu wissen", weitere: "Zum Weiterlesen, im Video nicht genannt", alle: "Andere Videos", video: "Video auf TikTok ansehen", youtube: "Video auf YouTube ansehen", rat: "Die Videos und diese Seite informieren. Sie ersetzen keine Diagnose und keine Behandlung.", ki: "Texte und Bilder dieser Seite sind mit Hilfe von KI entstanden.", imp: "Impressum", dat: "Datenschutz", bar: "Barrierefreiheit", hilfe: "Hilfe finden", akut: "Dir geht es gerade nicht gut?", akut2: "Hier findest du sofort jemanden, der hilft.", zum: "Zum Inhalt springen", andere: "English", quelle: "Quelle", von: "Im Original", kanal: "@tuschkopf auf TikTok", kanal2: "@tuschkopf auf YouTube", titel: "Tuschkopf: Quellen" },
+  en: { start: "Sources for the videos", intro: "Which video did you see? Tap the picture to see what it is based on.", quellen: "Sources", aussagen: "Where each statement comes from", wissen: "Good to know", weitere: "Further reading, not named in the video", alle: "Other videos", video: "Watch the video on TikTok", youtube: "Watch the video on YouTube", rat: "The videos and this page are for information. They do not replace a diagnosis or treatment.", ki: "The texts and pictures on this site were made with the help of AI.", imp: "Legal notice (German)", dat: "Privacy (German)", bar: "Accessibility", hilfe: "Get help", akut: "Not feeling well right now?", akut2: "Find someone who can help right away.", zum: "Skip to content", andere: "Deutsch", quelle: "Source", von: "In the original", kanal: "@tuschkopf on TikTok", kanal2: "@tuschkopf on YouTube", titel: "Tuschkopf: sources" }
 };
 // Nur eigene Bilder, Schriften und Stile. Skripte, Formulare, Einbettungen und fremde Server sperrt der Browser.
 const CSP = "default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'";
@@ -53,7 +53,7 @@ ${inhalt}
 <footer>
 ${datei == "hilfe.html" ? "" : `<p class="akut"><strong>${w.akut}</strong> <a href="hilfe.html">${w.akut2}</a></p>\n`}<p>${w.rat}</p>
 <p>${w.ki}</p>
-<nav aria-label="${L == "de" ? "Rechtliches und Kanal" : "Legal and channel"}"><a href="https://www.tiktok.com/@tuschkopf">${w.kanal}</a><a href="barrierefreiheit.html">${w.bar}</a><a href="${r}impressum.html"${L == "en" ? ' hreflang="de"' : ""}>${w.imp}</a><a href="${r}datenschutz.html"${L == "en" ? ' hreflang="de"' : ""}>${w.dat}</a></nav>
+<nav aria-label="${L == "de" ? "Rechtliches und Kanal" : "Legal and channel"}"><a href="https://www.tiktok.com/@tuschkopf">${w.kanal}</a><a href="https://www.youtube.com/@tuschkopf">${w.kanal2}</a><a href="barrierefreiheit.html">${w.bar}</a><a href="${r}impressum.html"${L == "en" ? ' hreflang="de"' : ""}>${w.imp}</a><a href="${r}datenschutz.html"${L == "en" ? ' hreflang="de"' : ""}>${w.dat}</a></nav>
 </footer>
 </body>
 </html>
@@ -75,10 +75,12 @@ for (const L of ["de", "en"]) {
   seite(L, "index.html", w.titel, w.intro, `<div class="breit"><h1>${w.start}</h1>\n<p class="satz">${w.intro}</p>\n${karten(themen, L)}</div>`, "");
   for (const t of themen) {
     if (t.video[L] && !/^https:\/\/www\.tiktok\.com\/@tuschkopf\/video\/\d+$/.test(t.video[L])) throw Error(t.slug + ": Der Link gehört nicht zum Kanal");
+    const yt = t.youtube?.[L];
+    if (yt && !/^https:\/\/www\.youtube\.com\/shorts\/[\w-]{11}$/.test(yt)) throw Error(t.slug + ": Der YouTube-Link hat nicht die Form https://www.youtube.com/shorts/…");
     const weitere = t.weitere || [], nr = id => t.quellen.indexOf(id) + 1;
     for (const id of [...t.aussagen, ...t.wissen].flatMap(a => a.q || [])) if (!nr(id) && !weitere.includes(id)) throw Error(`${t.slug}: ${id} ist nicht aufgeführt`);
     const ref = ids => ids.map(id => `<a href="#${nr(id) ? "q" + nr(id) : id}">${h(Q[id].kurz)}</a>`).join(", ");
-    seite(L, t.slug + ".html", `${t.titel[L]}: ${w.quellen} · Tuschkopf`, t.satz[L], `<div class="kopf breit">${malbild(t, L)}<div><h1>${h(t.titel[L])}</h1><p class="satz">${h(t.satz[L])}</p>${t.video[L] ? `<p><a class="knopf" href="${h(t.video[L])}">${w.video}</a></p>` : ""}</div></div>`, `<div class="blatt">
+    seite(L, t.slug + ".html", `${t.titel[L]}: ${w.quellen} · Tuschkopf`, t.satz[L], `<div class="kopf breit">${malbild(t, L)}<div><h1>${h(t.titel[L])}</h1><p class="satz">${h(t.satz[L])}</p>${t.video[L] || yt ? `<p class="ansehen">${[[t.video[L], w.video], [yt, w.youtube]].filter(l => l[0]).map(l => `<a class="knopf" href="${h(l[0])}">${l[1]}</a>`).join(" ")}</p>` : ""}</div></div>`, `<div class="blatt">
 <section><h2>${w.quellen}</h2>
 <ol role="list" class="quellen">
 ${t.quellen.map((id, i) => eintrag(id, L, i + 1)).join("\n")}
@@ -127,14 +129,14 @@ const barrieren = {
 <h2>Was geprüft ist</h2>
 <p>Die Seite wurde zuletzt am 28. Dezember 2026 geprüft. Ein automatischer Test läuft bei jeder Änderung über alle Seiten. Dazu kamen Bedienung mit der Tastatur, Kontraste und starke Vergrößerung. Dabei ist kein Verstoß übrig geblieben. Eine unabhängige Prüfung und ein Test mit echten Screenreadern fehlen noch.</p>
 <h2>Was nicht in meiner Hand liegt</h2>
-<p>Die Videos liegen bei TikTok und die Quellen auf fremden Seiten. Viele Quellen gibt es nur auf Englisch, einige nur als PDF.</p>
+<p>Die Videos liegen bei TikTok und YouTube, die Quellen auf fremden Seiten. Viele Quellen gibt es nur auf Englisch, einige nur als PDF.</p>
 <h2>Etwas funktioniert nicht?</h2>
 <p>Schreib mir auf <a href="https://www.tiktok.com/@tuschkopf">TikTok</a> oder über die Kontaktdaten im <a href="impressum.html">Impressum</a>.</p>`,
   en: `<p>This site should work for everyone. The yardstick is WCAG 2.2, level AA.</p>
 <h2>What has been checked</h2>
 <p>The site was last checked on 28 December 2026. An automated test runs over all pages with every change. Keyboard use, contrast and strong magnification were checked as well. No violation remained. An independent review and a test with real screen readers are still missing.</p>
 <h2>What is out of my hands</h2>
-<p>The videos are on TikTok and the sources are on other sites. Some sources are only available in German or as a PDF.</p>
+<p>The videos are on TikTok and YouTube, the sources are on other sites. Some sources are only available in German or as a PDF.</p>
 <h2>Something does not work?</h2>
 <p>Write to me on <a href="https://www.tiktok.com/@tuschkopf">TikTok</a> or use the contact details in the <a href="../impressum.html" hreflang="de">legal notice (German)</a>.</p>`
 };
@@ -162,7 +164,7 @@ seite("de", "datenschutz.html", "Datenschutz · Tuschkopf", "Datenschutz", `<div
 </ul>
 <p>Mehr steht in der <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">Datenschutzerklärung von GitHub</a> (auf Englisch).</p>
 <h2>Links</h2>
-<p>Die Quellen und TikTok sind normale Links. Erst wenn du darauf tippst, gelten die Datenschutzregeln der jeweiligen Seite. Dein Browser teilt ihr dabei nicht mit, dass du von hier kommst.</p>
+<p>Die Quellen, TikTok und YouTube sind normale Links. Erst wenn du darauf tippst, gelten die Datenschutzregeln der jeweiligen Seite. Dein Browser teilt ihr dabei nicht mit, dass du von hier kommst.</p>
 <h2>Dein Recht auf Widerspruch</h2>
 <p><strong>Du kannst der Verarbeitung aus Gründen, die sich aus deiner besonderen Situation ergeben, jederzeit widersprechen (Art. 21 DSGVO).</strong></p>
 <h2>Deine weiteren Rechte</h2>
