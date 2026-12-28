@@ -50,7 +50,7 @@ ${inhalt}
 </html>
 `);
 };
-const malbild = (t, L, faul) => `<img src="${L == "en" ? "../" : ""}bilder/${t.slug}.webp" alt="${h(t.bild[L])}" width="900" height="1033"${faul ? ' loading="lazy"' : ""}>`;
+const malbild = (t, L, faul) => `<img src="${L == "en" ? "../" : ""}bilder/${t.slug}.webp" alt="${h(t.bild[L])}" width="900" height="840"${faul ? ' loading="lazy"' : ""}>`;
 const karten = (liste, L, klein) => `<ul class="videos${klein ? " klein" : ""}">
 ${liste.map((t, i) => `<li><a href="${t.slug}.html">${malbild(t, L, klein || i > 1)}<span>${h(t.titel[L])}</span></a></li>`).join("\n")}
 </ul>`;
