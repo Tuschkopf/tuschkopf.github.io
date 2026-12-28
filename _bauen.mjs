@@ -165,10 +165,23 @@ seite("de", "datenschutz.html", "Datenschutz · Tuschkopf", "Datenschutz", `<div
 <p>Mehr steht in der <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">Datenschutzerklärung von GitHub</a> (auf Englisch).</p>
 <h2>Links</h2>
 <p>Die Quellen, TikTok und YouTube sind normale Links. Erst wenn du darauf tippst, gelten die Datenschutzregeln der jeweiligen Seite. Dein Browser teilt ihr dabei nicht mit, dass du von hier kommst.</p>
+<h2>Wenn du mir schreibst oder mich anrufst</h2>
+<p>Dann habe ich das, was du mir mitteilst, zum Beispiel deine E-Mail-Adresse oder Telefonnummer, deinen Namen und deine Nachricht. Du musst mir nichts davon geben. Ohne eine Adresse oder Nummer kann ich dir aber nicht antworten.</p>
+<ul>
+<li><strong>Zweck und Rechtsgrundlage:</strong> dein Anliegen beantworten, das ist mein berechtigtes Interesse (Art. 6 Abs. 1 Buchst. f DSGVO).</li>
+<li><strong>Dauer:</strong> Ich lösche deine Nachricht und deine Kontaktdaten, sobald dein Anliegen erledigt ist. Länger behalte ich sie nur, wenn ein Gesetz das verlangt oder ich sie für einen Rechtsstreit brauche.</li>
+<li><strong>Empfänger:</strong> Mein Postfach liegt bei der netcup GmbH, Emmy-Noether-Straße 10, 76131 Karlsruhe. Sonst gebe ich nichts weiter.</li>
+</ul>
 <h2>Dein Recht auf Widerspruch</h2>
 <p><strong>Du kannst der Verarbeitung aus Gründen, die sich aus deiner besonderen Situation ergeben, jederzeit widersprechen (Art. 21 DSGVO).</strong></p>
 <h2>Deine weiteren Rechte</h2>
-<p>Du hast das Recht auf Auskunft, Berichtigung, Löschung und Einschränkung der Verarbeitung (Art. 15 bis 18 DSGVO). Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel an deinem Wohnort (Art. 77 DSGVO).</p>
+<p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Datenübertragbarkeit (Art. 15 bis 18 und 20 DSGVO). Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel an deinem Wohnort (Art. 77 DSGVO).</p>
+<h2>Was das hier praktisch heißt</h2>
+<ul>
+<li><strong>Du hast nur die Seite besucht:</strong> Dann habe ich keine Daten von dir, die ich dir zeigen, ändern oder löschen könnte. Die IP-Adresse liegt bei GitHub. Ich habe keinen Zugriff darauf und kann sie niemandem zuordnen. Fragen zu diesen Daten beantwortet GitHub unter <a href="mailto:privacy@github.com">privacy@github.com</a>.</li>
+<li><strong>Du hast mir geschrieben oder mich angerufen:</strong> Sag mir, was du möchtest. Ich suche deine Nachrichten heraus und schicke, berichtige oder lösche sie. Nur wenn ein Gesetz oder ein Rechtsstreit dagegen spricht, muss ich etwas behalten. Das sage ich dir dann.</li>
+</ul>
+<p>Du kannst dich in jedem Fall bei mir melden, auch wenn du dir nicht sicher bist. Die Kontaktdaten stehen im <a href="impressum.html">Impressum</a>. Eine Antwort bekommst du spätestens nach einem Monat, und sie kostet dich nichts.</p>
 <p>Automatisierte Entscheidungen oder Profile gibt es hier nicht.</p>
 <p>Stand: 28. Dezember 2026</p></div></div>`);
 // Suchmaschinen dürfen das Impressum lesen, sonst sähen sie das noindex nicht. KI-Bots sollen es gar nicht erst abrufen.
