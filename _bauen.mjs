@@ -17,8 +17,8 @@ fs.mkdirSync("_site/en", { recursive: true });
 for (const d of ["bilder", "schrift", "stil.css"]) fs.cpSync(d, "_site/" + d, { recursive: true });
 const h = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const W = {
-  de: { start: "Quellen zu den Videos", intro: "Welches Video hast du gesehen? Tipp auf das Bild, dann siehst du, worauf es sich stützt.", quellen: "Quellen", aussagen: "Welche Aussage woher stammt", wissen: "Gut zu wissen", weitere: "Zum Weiterlesen, im Video nicht genannt", alle: "Andere Videos", video: "Video auf TikTok ansehen", rat: "Die Videos und diese Seite informieren. Sie ersetzen keine Diagnose und keine Behandlung.", imp: "Impressum", dat: "Datenschutz", bar: "Barrierefreiheit", zum: "Zum Inhalt springen", andere: "English", quelle: "Quelle", von: "Im Original", kanal: "@tuschkopf auf TikTok", titel: "Tuschkopf: Quellen" },
-  en: { start: "Sources for the videos", intro: "Which video did you see? Tap the picture to see what it is based on.", quellen: "Sources", aussagen: "Where each statement comes from", wissen: "Good to know", weitere: "Further reading, not named in the video", alle: "Other videos", video: "Watch the video on TikTok", rat: "The videos and this page are for information. They do not replace a diagnosis or treatment.", imp: "Legal notice (German)", dat: "Privacy (German)", bar: "Accessibility", zum: "Skip to content", andere: "Deutsch", quelle: "Source", von: "In the original", kanal: "@tuschkopf on TikTok", titel: "Tuschkopf: sources" }
+  de: { start: "Quellen zu den Videos", intro: "Welches Video hast du gesehen? Tipp auf das Bild, dann siehst du, worauf es sich stützt.", quellen: "Quellen", aussagen: "Welche Aussage woher stammt", wissen: "Gut zu wissen", weitere: "Zum Weiterlesen, im Video nicht genannt", alle: "Andere Videos", video: "Video auf TikTok ansehen", rat: "Die Videos und diese Seite informieren. Sie ersetzen keine Diagnose und keine Behandlung.", ki: "Texte und Bilder dieser Seite sind mit Hilfe von KI entstanden.", imp: "Impressum", dat: "Datenschutz", bar: "Barrierefreiheit", zum: "Zum Inhalt springen", andere: "English", quelle: "Quelle", von: "Im Original", kanal: "@tuschkopf auf TikTok", titel: "Tuschkopf: Quellen" },
+  en: { start: "Sources for the videos", intro: "Which video did you see? Tap the picture to see what it is based on.", quellen: "Sources", aussagen: "Where each statement comes from", wissen: "Good to know", weitere: "Further reading, not named in the video", alle: "Other videos", video: "Watch the video on TikTok", rat: "The videos and this page are for information. They do not replace a diagnosis or treatment.", ki: "The texts and pictures on this site were made with the help of AI.", imp: "Legal notice (German)", dat: "Privacy (German)", bar: "Accessibility", zum: "Skip to content", andere: "Deutsch", quelle: "Source", von: "In the original", kanal: "@tuschkopf on TikTok", titel: "Tuschkopf: sources" }
 };
 // Nur eigene Bilder, Schriften und Stile. Skripte, Formulare, Einbettungen und fremde Server sperrt der Browser.
 const CSP = "default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'";
@@ -49,6 +49,7 @@ ${inhalt}
 </main>
 <footer>
 <p>${w.rat}</p>
+<p>${w.ki}</p>
 <nav aria-label="${L == "de" ? "Rechtliches und Kanal" : "Legal and channel"}"><a href="https://www.tiktok.com/@tuschkopf">${w.kanal}</a><a href="barrierefreiheit.html">${w.bar}</a><a href="${r}impressum.html"${L == "en" ? ' hreflang="de"' : ""}>${w.imp}</a><a href="${r}datenschutz.html"${L == "en" ? ' hreflang="de"' : ""}>${w.dat}</a></nav>
 </footer>
 </body>
