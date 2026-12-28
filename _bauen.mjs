@@ -1,5 +1,5 @@
 // Baut alle Seiten aus _themen/*.json und _quellen.json nach _site/: node _bauen.mjs
-// Name und Anschrift kommen aus der Umgebungsvariable IMPRESSUM, je Zeile eine Angabe: Name, Straße, Ort, dazu E-Mail und Telefon in beliebiger Reihenfolge.
+// Name und Anschrift kommen aus der Umgebungsvariable IMPRESSUM, je Zeile eine Angabe: Name, Straße, Ort (ein Markenname darf in einer eigenen Zeile davor oder danach stehen), dazu E-Mail und Telefon in beliebiger Reihenfolge.
 // Sie werden nie ausgegeben. Ohne sie bleiben im Impressum leere Felder, mit --fertig bricht der Bau dann ab.
 import fs from "fs";
 const lies = f => JSON.parse(fs.readFileSync(f, "utf8"));
@@ -7,7 +7,7 @@ const Q = lies("_quellen.json"), H = lies("_hilfe.json"), themen = lies("_reihen
 const zeilen = (process.env.IMPRESSUM || "").split(/\r?\n/).map(z => z.trim()).filter(Boolean);
 const mail = zeilen.find(z => z.includes("@"))?.replace(/^e-?mail:?\s*/i, ""), tel = zeilen.map(z => z.replace(/^(tel\S*|mobil):?\s*/i, "")).find(z => /^[+0][\d\s/()-]{6,}$/.test(z));
 const angaben = zeilen.filter(z => !z.includes("@") && !(tel && z.endsWith(tel)));
-const imp = angaben.length >= 3 && /^\d{5}\s+\S/.test(angaben.at(-1)) ? { name: angaben[0], anschrift: angaben.slice(1), mail, tel } : null;
+const imp = angaben.length >= 3 && /^\d{5}\s+\S/.test(angaben.at(-1)) ? { zeilen: angaben, name: angaben.slice(0, -2).find(z => !/lunnoki|tuschkopf|c\/o/i.test(z)) || angaben[0], mail, tel } : null; // name: die Person, nicht die Marke
 if (!imp) {
   const text = "Das Impressum fehlt oder ist unvollständig: Name, Straße und PLZ mit Ort gehören je in eine eigene Zeile des Secrets IMPRESSUM.";
   if (process.argv.includes("--fertig")) { console.error(text); process.exit(1); }
@@ -17,6 +17,8 @@ fs.rmSync("_site", { recursive: true, force: true });
 fs.mkdirSync("_site/en", { recursive: true });
 for (const d of ["bilder", "schrift", "stil.css"]) fs.cpSync(d, "_site/" + d, { recursive: true });
 const h = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+// Persönliche Angaben als Zeichencodes: Browser und Screenreader lesen normalen Text, einfache Adresssammler finden im Quelltext nichts.
+const v = s => [...s].map(c => `&#${c.codePointAt(0)};`).join("");
 const W = {
   de: { start: "Quellen zu den Videos", intro: "Welches Video hast du gesehen? Tipp auf das Bild, dann siehst du, worauf es sich stützt.", quellen: "Quellen", aussagen: "Welche Aussage woher stammt", wissen: "Gut zu wissen", weitere: "Zum Weiterlesen, im Video nicht genannt", alle: "Andere Videos", video: "Video auf TikTok ansehen", rat: "Die Videos und diese Seite informieren. Sie ersetzen keine Diagnose und keine Behandlung.", ki: "Texte und Bilder dieser Seite sind mit Hilfe von KI entstanden.", imp: "Impressum", dat: "Datenschutz", bar: "Barrierefreiheit", hilfe: "Hilfe finden", akut: "Dir geht es gerade nicht gut?", akut2: "Hier findest du sofort jemanden, der hilft.", zum: "Zum Inhalt springen", andere: "English", quelle: "Quelle", von: "Im Original", kanal: "@tuschkopf auf TikTok", titel: "Tuschkopf: Quellen" },
   en: { start: "Sources for the videos", intro: "Which video did you see? Tap the picture to see what it is based on.", quellen: "Sources", aussagen: "Where each statement comes from", wissen: "Good to know", weitere: "Further reading, not named in the video", alle: "Other videos", video: "Watch the video on TikTok", rat: "The videos and this page are for information. They do not replace a diagnosis or treatment.", ki: "The texts and pictures on this site were made with the help of AI.", imp: "Legal notice (German)", dat: "Privacy (German)", bar: "Accessibility", hilfe: "Get help", akut: "Not feeling well right now?", akut2: "Find someone who can help right away.", zum: "Skip to content", andere: "Deutsch", quelle: "Source", von: "In the original", kanal: "@tuschkopf on TikTok", titel: "Tuschkopf: sources" }
@@ -34,7 +36,7 @@ const seite = (L, datei, titel, text, kopf, inhalt) => {
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${h(titel)}</title>
-<meta name="description" content="${h(text)}">${datei == "impressum.html" ? '\n<meta name="robots" content="noindex">' : ""}
+<meta name="description" content="${h(text)}">${datei == "impressum.html" ? '\n<meta name="robots" content="noindex, noarchive, nosnippet">' : ""}
 <meta property="og:title" content="${h(titel)}">
 <meta property="og:description" content="${h(text)}">
 <meta property="og:image" content="https://tuschkopf.lunnoki.de/bilder/vorschau.jpg">
@@ -127,29 +129,29 @@ const barrieren = {
 <h2>Was nicht in meiner Hand liegt</h2>
 <p>Die Videos liegen bei TikTok und die Quellen auf fremden Seiten. Viele Quellen gibt es nur auf Englisch, einige nur als PDF.</p>
 <h2>Etwas funktioniert nicht?</h2>
-<p>Schreib mir auf <a href="https://www.tiktok.com/@tuschkopf">TikTok</a> oder per Post an die Anschrift im <a href="impressum.html">Impressum</a>.</p>`,
+<p>Schreib mir auf <a href="https://www.tiktok.com/@tuschkopf">TikTok</a> oder über die Kontaktdaten im <a href="impressum.html">Impressum</a>.</p>`,
   en: `<p>This site should work for everyone. The yardstick is WCAG 2.2, level AA.</p>
 <h2>What has been checked</h2>
 <p>The site was last checked on 28 December 2026. An automated test runs over all pages with every change. Keyboard use, contrast and strong magnification were checked as well. No violation remained. An independent review and a test with real screen readers are still missing.</p>
 <h2>What is out of my hands</h2>
 <p>The videos are on TikTok and the sources are on other sites. Some sources are only available in German or as a PDF.</p>
 <h2>Something does not work?</h2>
-<p>Write to me on <a href="https://www.tiktok.com/@tuschkopf">TikTok</a> or by post to the address in the <a href="../impressum.html" hreflang="de">legal notice (German)</a>.</p>`
+<p>Write to me on <a href="https://www.tiktok.com/@tuschkopf">TikTok</a> or use the contact details in the <a href="../impressum.html" hreflang="de">legal notice (German)</a>.</p>`
 };
 for (const L of ["de", "en"]) seite(L, "barrierefreiheit.html", W[L].bar + " · Tuschkopf", W[L].bar, `<div class="breit"><h1>${W[L].bar}</h1></div>`, `<div class="blatt"><div class="text">
 ${barrieren[L]}</div></div>`);
 const leer = s => `<mark>${s}</mark>`;
 seite("de", "impressum.html", "Impressum · Tuschkopf", "Impressum", `<div class="breit"><h1>Impressum</h1></div>`, `<div class="blatt"><div class="text">
 <h2>Angaben nach ${imp?.mail ? "§ 5 DDG und " : ""}§ 18 Abs. 1 MStV</h2>
-<p>${imp ? h(imp.name) : leer("Vor- und Nachname")}<br>${imp ? imp.anschrift.map(h).join("<br>") : leer("Straße und Hausnummer") + "<br>" + leer("PLZ und Ort")}</p>
+<p>${imp ? imp.zeilen.map(v).join("<br>") : ["Vor- und Nachname", "Straße und Hausnummer", "PLZ und Ort"].map(leer).join("<br>")}</p>
 ${imp?.mail || imp?.tel || !imp ? `<h2>Kontakt</h2>
-<p>${[imp ? imp.mail && `E-Mail: <a href="mailto:${h(imp.mail)}">${h(imp.mail)}</a>` : `E-Mail: ${leer("Adresse")}`, imp?.tel && `Telefon: <a href="tel:${imp.tel.replace(/[^+\d]/g, "")}">${h(imp.tel)}</a>`].filter(Boolean).join("<br>")}</p>` : ""}
+<p>${[imp ? imp.mail && `E-Mail: <a href="${v("mailto:" + imp.mail)}">${v(imp.mail)}</a>` : `E-Mail: ${leer("Adresse")}`, imp?.tel && `Telefon: <a href="${v("tel:" + imp.tel.replace(/[^+\d]/g, ""))}">${v(imp.tel)}</a>`].filter(Boolean).join("<br>")}</p>` : ""}
 <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
-<p>${imp ? h(imp.name) : leer("Vor- und Nachname")}, Anschrift wie oben</p>
+<p>${imp ? v(imp.name) : leer("Vor- und Nachname")}, Anschrift wie oben</p>
 <h2>Geltungsbereich</h2>
-<p>Dieses Impressum gilt auch für den TikTok-Kanal <a href="https://www.tiktok.com/@tuschkopf">@tuschkopf</a>.</p></div></div>`);
+<p>Dieses Impressum gilt auch für meine Kanäle bei <a href="https://www.tiktok.com/@tuschkopf">TikTok</a> und <a href="https://www.youtube.com/@tuschkopf">YouTube</a>.</p></div></div>`);
 seite("de", "datenschutz.html", "Datenschutz · Tuschkopf", "Datenschutz", `<div class="breit"><h1>Datenschutz</h1></div>`, `<div class="blatt"><div class="text">
-<p>Diese Seite setzt keine Cookies, zählt keine Besuche und lädt nichts von fremden Servern nach, auch keine Schriften. Es gibt kein Formular und kein Konto. Verantwortlich ist die im <a href="impressum.html">Impressum</a> genannte Person, dort steht auch die Anschrift für Anfragen.</p>
+<p>Diese Seite setzt keine Cookies, zählt keine Besuche und lädt nichts von fremden Servern nach, auch keine Schriften. Es gibt kein Formular und kein Konto. Verantwortlich ist die im <a href="impressum.html">Impressum</a> genannte Person, dort stehen auch die Kontaktdaten für Anfragen.</p>
 <h2>Hosting bei GitHub Pages</h2>
 <p>Die Seite liegt bei GitHub Pages, einem Dienst der GitHub, Inc., 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, USA. In Europa gehört dazu die GitHub B.V., Prins Bernhardplein 200, 1097 JB Amsterdam, Niederlande.</p>
 <p>Wenn du die Seite aufrufst, bekommt GitHub deine IP-Adresse und speichert sie aus Sicherheitsgründen. Das steht in der <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">Beschreibung von GitHub Pages</a>. Ohne die IP-Adresse lässt sich die Seite nicht ausliefern. Ich selbst sehe diese Daten nicht.</p>
@@ -167,4 +169,6 @@ seite("de", "datenschutz.html", "Datenschutz · Tuschkopf", "Datenschutz", `<div
 <p>Du hast das Recht auf Auskunft, Berichtigung, Löschung und Einschränkung der Verarbeitung (Art. 15 bis 18 DSGVO). Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel an deinem Wohnort (Art. 77 DSGVO).</p>
 <p>Automatisierte Entscheidungen oder Profile gibt es hier nicht.</p>
 <p>Stand: 28. Dezember 2026</p></div></div>`);
+// Suchmaschinen dürfen das Impressum lesen, sonst sähen sie das noindex nicht. KI-Bots sollen es gar nicht erst abrufen.
+fs.writeFileSync("_site/robots.txt", fs.readFileSync("_ki-bots.txt", "utf8").trim().split("\n").map(b => "User-agent: " + b).join("\n") + "\nDisallow: /impressum.html\n\nUser-agent: *\nDisallow:\n");
 console.log(themen.length + " Themen gebaut");
