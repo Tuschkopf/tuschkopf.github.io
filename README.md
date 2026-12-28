@@ -16,6 +16,7 @@ Quellen zu den Videos von [@tuschkopf](https://www.tiktok.com/@tuschkopf), auf D
 - Die Seite besteht nur aus HTML, CSS, Bildern und Schriften. Eine Content Security Policy sperrt Skripte, Formulare und fremde Server. `_pruefen.mjs` bricht ab, wenn doch etwas davon auftaucht.
 - `_test/` prüft jede Seite in drei Breiten mit axe-core (WCAG 2.2 A, AA und AAA), dazu Tastatur, Textabstände und ob alles lädt: `cd _test && npm ci --ignore-scripts && npm test`. Der Test läuft bei jedem Pull Request und kommt nicht mit auf die Seite.
 - Actions sind auf feste Commits gesetzt, Dependabot schlägt neue Fassungen vor.
+- Eine Regel schützt `main`: Änderungen gehen nur über einen Pull Request, bei dem `pruefen` grün ist.
 - Sicherheitslücke gefunden? Siehe [SECURITY.md](SECURITY.md).
 
 ## Schriften
