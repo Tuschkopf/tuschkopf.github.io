@@ -1,6 +1,18 @@
-# tuschkopf.github.io
+# Tuschkopf: Quellen zu den Videos
 
-Quellen zu den Videos von [@tuschkopf](https://www.tiktok.com/@tuschkopf), auf Deutsch und Englisch.
+[![Gemalte Szenen vor einem Nachthimmel: Zwei Menschen unterhalten sich, eine Frau arbeitet im Lichtkegel am Laptop](bilder/vorschau.jpg)](https://tuschkopf.github.io)
+
+**[tuschkopf.github.io](https://tuschkopf.github.io)** ist die Seite zum TikTok-Kanal [@tuschkopf](https://www.tiktok.com/@tuschkopf). Der Kanal erklärt mentale Gesundheit mit gemalten Videos, zum Beispiel ADHS bei Erwachsenen, Body Doubling oder Hyperfokus. Hier steht, worauf sich jedes Video stützt.
+
+- **Quellen:** Zu jeder Aussage gibt es die Quelle, oft mit dem Satz aus dem Original. Dabei steht auch, was nur in der Zusammenfassung gelesen wurde und wo Studien sich nicht einig sind.
+- **[Hilfe finden](https://tuschkopf.github.io/hilfe.html):** Notruf, Krisentelefone, Hilfe bei Gewalt, Therapie und Selbsthilfe, für Deutschland, Österreich und die Schweiz.
+- **Für alle nutzbar:** auf Deutsch und Englisch, barrierearm, ohne Cookies, Werbung und Besucherzählung.
+
+Die Seite informiert. Sie ersetzt keine Diagnose und keine Behandlung.
+
+*In English: sources for the mental health videos by [@tuschkopf](https://www.tiktok.com/@tuschkopf), plus a page with helplines. Read it at [tuschkopf.github.io/en](https://tuschkopf.github.io/en/).*
+
+## Inhalte pflegen
 
 - `_themen/<slug>.json`: ein Video mit Aussagen und Belegen. Neues Video: Datei anlegen, Slug in `_reihenfolge.json` eintragen, Bild als `bilder/<slug>.webp` (900 × 840) ablegen.
 - `video.de` und `video.en` in der Themendatei: Link zum Video. Ohne Link fehlt nur der Knopf.
