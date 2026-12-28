@@ -1,58 +1,62 @@
-@font-face{font-family:Literata;src:url(schrift/literata.woff2) format("woff2");font-weight:200 900;font-display:swap}
-@font-face{font-family:Literata;src:url(schrift/literata-kursiv.woff2) format("woff2");font-weight:200 900;font-style:italic;font-display:swap}
-:root{color-scheme:light;--papier:#fdfaf2;--tinte:#3d2f3a;--leise:#6a5a66;--blau:#36477f;--rot:#a8412f;--linie:#d9cdbd}
+/* Lunnoki-Stil: außen Nachthimmel, zum Lesen ein weißes Blatt, Gold nur als Akzent */
+@font-face{font-family:Elsie;src:url(schrift/elsie.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Alegreya Sans";src:url(schrift/alegreya-sans.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Alegreya Sans";src:url(schrift/alegreya-sans-fett.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{color-scheme:light;--nacht:#001d3d;--creme:#f0ebd8;--gold:#ffc300;--papier:#fff;--tinte:#001d3d;--leise:#3e5c76;--linie:#cdd5de;--titel:Elsie,Georgia,serif;--text:"Alegreya Sans","Segoe UI",sans-serif}
 *{box-sizing:border-box}
 html{scroll-padding-top:20px}
-body{margin:0;background:var(--papier);color:var(--tinte);font:17px/1.55 Literata,Georgia,serif;overflow-wrap:break-word}
-a{color:var(--blau);text-underline-offset:.18em;text-decoration-thickness:1px}
-a:hover{text-decoration-thickness:2px}
-:focus-visible{outline:3px solid var(--blau);outline-offset:3px;border-radius:4px}
-header,main,footer{max-width:1080px;margin:auto;padding-inline:20px}
+body{margin:0;color:var(--creme);font:19px/1.45 var(--text);font-variant-numeric:lining-nums;overflow-wrap:break-word;
+background:linear-gradient(#001d3d8c,#001d3d8c),url(bilder/himmel.webp) top/max(100%,1100px) auto no-repeat,url(bilder/himmel.webp) bottom/max(100%,1100px) auto no-repeat,var(--nacht)}
+a{color:inherit;text-decoration-color:var(--gold);text-underline-offset:.2em;text-decoration-thickness:2px}
+a:hover{text-decoration-thickness:3px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:4px}
+.blatt :focus-visible{outline-color:var(--tinte)}
+header,.breit,.blatt>*,footer{max-width:1120px;margin-inline:auto;padding-inline:20px}
 header{display:flex;justify-content:space-between;align-items:center;padding-block:14px}
 header a{min-height:44px;display:inline-flex;align-items:center}
-.marke{gap:10px;font-weight:700;font-size:20px;color:var(--tinte);text-decoration:none}
-.marke img{border-radius:50%}
-h1,h2,h3{line-height:1.12;text-wrap:balance;font-weight:700;margin:0}
-h1{font-size:clamp(34px,6vw,52px)}
-h2{font-size:27px;margin-bottom:18px}
-h3{font-size:18px;margin:26px 0 12px}
+.marke{gap:12px;font:26px/1 var(--titel);text-decoration:none}
+.marke img{border-radius:50%;box-shadow:0 0 0 1.5px var(--gold)}
+h1,h2,h3{text-wrap:balance;margin:0;font-weight:400}
+h1,h2{font-family:var(--titel);font-feature-settings:"liga" 0,"clig" 0,"dlig" 0,"calt" 0}
+h1{font-size:clamp(38px,6.4vw,62px);line-height:1.08}
+h2{font-size:31px;line-height:1.15;margin-bottom:18px}
+h3{font-size:19px;line-height:1.3;font-weight:700;margin:26px 0 12px}
 p{margin:0 0 12px}
-.satz{font-size:19px;max-width:36em;margin:12px 0 0;text-wrap:pretty}
-main>h1{margin-top:20px}
+.satz{font-size:21px;line-height:1.4;max-width:34em;margin:12px 0 0;text-wrap:pretty}
+main>.breit:first-child{padding-block:18px 34px}
 ul,ol{list-style:none;margin:0;padding:0}
-/* Die Bilder sind auf dasselbe Papier gemalt, ihr Rand läuft in die Seite aus */
-.videos img,.kopf img{display:block;width:100%;height:auto;mix-blend-mode:multiply;-webkit-mask:linear-gradient(#0000,#000 4%,#000 94%,#0000);mask:linear-gradient(#0000,#000 4%,#000 94%,#0000)}
-.videos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px;margin:24px -8px 0}
-.videos a{display:block;color:var(--tinte);text-decoration:none;text-align:center}
-.videos span{display:block;font-weight:700;font-size:clamp(17px,2.4vw,23px);line-height:1.2;margin-top:2px}
-.videos a:hover span{text-decoration:underline;text-decoration-thickness:2px}
-.kopf img{max-width:400px;margin:auto}
-.kopf h1{margin-top:4px}
-section{margin-top:52px}
-.knopf{display:inline-flex;align-items:center;min-height:48px;padding:8px 20px;margin-top:20px;background:var(--blau);color:#fff;text-decoration:none;border-radius:26px 22px 28px 20px/22px 28px 20px 26px;font-weight:600}
-.knopf:hover{background:#273562}
+.videos img,.kopf img{display:block;width:100%;height:auto}
+.videos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px;margin:26px -8px 0}
+.videos a{display:block;text-decoration:none;text-align:center}
+.videos span{display:block;font:clamp(20px,2.6vw,28px)/1.15 var(--titel);font-feature-settings:"liga" 0,"clig" 0,"dlig" 0,"calt" 0;margin-top:4px}
+.videos a:hover span{text-decoration:underline 2px var(--gold);text-underline-offset:.2em}
+.kopf img{max-width:420px;margin:auto}
+.kopf h1{margin-top:8px}
+.knopf{display:inline-flex;align-items:center;min-height:48px;padding:8px 22px;margin-top:20px;background:var(--gold);color:var(--nacht);text-decoration:none;border-radius:24px;font-weight:700}
+.knopf:hover{background:#ffd60a}
+.blatt{background:var(--papier);color:var(--tinte);padding-block:46px 56px}
+section+section{margin-top:54px}
 .quellen{counter-reset:q}
-.quellen li{position:relative;padding:0 0 18px;max-width:44em}
-ol.quellen li{counter-increment:q;padding-left:38px}
-ol.quellen li::before{content:counter(q);position:absolute;left:0;top:0;font-weight:700;font-size:21px;line-height:1.25;color:var(--rot)}
-.quellen a{font-weight:600}
-.quellen li:target{background:#f6e3b3;box-shadow:0 0 0 8px #f6e3b3}
-.wer,.hin{display:block;font-size:15.5px;color:var(--leise)}
-.hin{font-style:italic}
+.quellen li{position:relative;padding:0 0 18px;max-width:42em}
+ol.quellen li{counter-increment:q;padding-left:40px}
+ol.quellen li::before{content:counter(q);position:absolute;left:0;top:0;font:27px/1 var(--titel)}
+.quellen a{font-weight:700;line-height:1.3}
+.quellen li:target{background:#fff6d6;box-shadow:0 0 0 8px #fff6d6}
+.wer,.hin{display:block;font-size:17px;line-height:1.4;color:var(--leise)}
 .aussagen li{border-top:1px solid var(--linie);padding:18px 0}
-.aussagen p{margin:0;max-width:40em}
-.aussagen .aussage{font-weight:600;font-size:18px;line-height:1.4}
-.aussagen .beleg{font-size:16px;margin-top:6px}
-.aussagen .ref{font-size:15.5px;color:var(--leise);margin-top:6px}
-q{font-style:italic}
+.aussagen p{margin:0;max-width:38em}
+.aussagen .aussage{font-weight:700;font-size:20px;line-height:1.35}
+.aussagen .beleg{font-size:18px;margin-top:6px}
+.aussagen .ref{font-size:17px;color:var(--leise);margin-top:6px}
 q:lang(de){quotes:"„" "“"}q:lang(en){quotes:"“" "”"}
-.wissen p{max-width:40em}
-.mehr{margin-top:60px}
-.text{max-width:40em;padding-top:20px}.text h1{margin-bottom:20px}.text h2{font-size:21px;margin:30px 0 8px}
-mark{background:#f6e3b3;color:inherit;padding:2px 6px}
-footer{margin-top:64px;padding-block:26px 40px;font-size:15.5px;color:var(--leise)}
-footer nav{display:flex;flex-wrap:wrap;gap:0 24px}
+.wissen p,.text{max-width:38em}
+.blatt>.text{max-width:1120px}.text>*{max-width:38em}
+.text h2{font-size:25px;margin:30px 0 8px}
+mark{background:#fff0b8;color:inherit;padding:2px 6px}
+.mehr{padding-block:46px 10px}
+footer{padding-block:34px 40px;font-size:17px}
+footer p{max-width:40em;margin:0 0 8px}
+footer nav{display:flex;flex-wrap:wrap;gap:0 26px}
 footer nav a{min-height:44px;display:inline-flex;align-items:center}
-@media(min-width:720px){.videos{grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 26px}.videos.klein{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}.klein span{font-size:16px}}
-@media(min-width:820px){.kopf{display:grid;grid-template-columns:400px 1fr;gap:44px;align-items:center}.kopf img{margin:0}.aussagen li{display:grid;grid-template-columns:minmax(0,1fr) 210px;column-gap:44px}.aussagen .ref{margin-top:3px}}
-@media(forced-colors:active){.videos img,.kopf img{mix-blend-mode:normal}}
+@media(min-width:720px){.videos{grid-template-columns:repeat(3,minmax(0,1fr));gap:38px 26px}.videos.klein{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}.klein span{font-size:20px}}
+@media(min-width:820px){.kopf{display:grid;grid-template-columns:420px 1fr;gap:48px;align-items:center}.kopf img{margin:0}.aussagen li{display:grid;grid-template-columns:minmax(0,1fr) 220px;column-gap:44px}.aussagen .ref{margin-top:3px}}
