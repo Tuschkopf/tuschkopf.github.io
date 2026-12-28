@@ -11,4 +11,13 @@ Quellen zu den Videos von [@tuschkopf](https://www.tiktok.com/@tuschkopf), auf D
 - Name und Anschrift stehen nicht im Repo, sondern im Actions-Secret `IMPRESSUM` (je Zeile: Name, Straße, PLZ und Ort, wenn gewünscht E-Mail). Bei jeder Änderung an `main` baut `.github/workflows/seite.yml` die Seite damit und stellt sie online. Fehlt das Secret, geht nichts online.
 - In den [Pages-Einstellungen](https://github.com/Tuschkopf/tuschkopf.github.io/settings/pages) muss als Quelle „GitHub Actions“ stehen.
 
-Schriften: Elsie und Alegreya Sans, SIL Open Font License 1.1.
+## Sicherheit und Barrierefreiheit
+
+- Die Seite besteht nur aus HTML, CSS, Bildern und Schriften. Eine Content Security Policy sperrt Skripte, Formulare und fremde Server. `_pruefen.mjs` bricht ab, wenn doch etwas davon auftaucht.
+- `_test/` prüft jede Seite in drei Breiten mit axe-core (WCAG 2.2 A, AA und AAA), dazu Tastatur, Textabstände und ob alles lädt: `cd _test && npm ci --ignore-scripts && npm test`. Der Test läuft bei jedem Pull Request und kommt nicht mit auf die Seite.
+- Actions sind auf feste Commits gesetzt, Dependabot schlägt neue Fassungen vor.
+- Sicherheitslücke gefunden? Siehe [SECURITY.md](SECURITY.md).
+
+## Schriften
+
+Alegreya Sans und „Tuschkopf Titel“, beide unter der SIL Open Font License 1.1, die Lizenztexte liegen in `schrift/`. „Tuschkopf Titel“ ist eine verkleinerte Fassung der Schrift von Alejandro Inler. Sie heißt anders, weil die Lizenz den ursprünglichen Namen für geänderte Fassungen nicht erlaubt.

@@ -1,0 +1,6 @@
+{
+ "name": "tuschkopf-test",
+ "private": true,
+ "scripts": { "test": "node barrierefrei.cjs ../_site" },
+ "devDependencies": { "axe-core": "4.14.1", "playwright-core": "1.66.1" }
+}

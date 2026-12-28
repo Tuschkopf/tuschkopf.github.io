@@ -1,16 +1,19 @@
 /* Lunnoki-Stil: außen Nachthimmel, zum Lesen ein weißes Blatt, Gold nur als Akzent */
-@font-face{font-family:Elsie;src:url(schrift/elsie.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Tuschkopf Titel";src:url(schrift/tuschkopf-titel.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Alegreya Sans";src:url(schrift/alegreya-sans.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Alegreya Sans";src:url(schrift/alegreya-sans-fett.woff2) format("woff2");font-weight:700;font-display:swap}
-:root{color-scheme:light;--nacht:#001d3d;--creme:#f0ebd8;--gold:#ffc300;--papier:#fff;--tinte:#001d3d;--leise:#3e5c76;--linie:#cdd5de;--titel:Elsie,Georgia,serif;--text:"Alegreya Sans","Segoe UI",sans-serif}
+:root{color-scheme:light;--nacht:#001d3d;--creme:#f0ebd8;--gold:#ffc300;--papier:#fff;--tinte:#001d3d;--leise:#37536b;--linie:#cdd5de;--titel:"Tuschkopf Titel",Georgia,serif;--text:"Alegreya Sans","Segoe UI",sans-serif}
 *{box-sizing:border-box}
 html{scroll-padding-top:20px}
 body{margin:0;color:var(--creme);font:19px/1.45 var(--text);font-variant-numeric:lining-nums;overflow-wrap:break-word;
-background:linear-gradient(#001d3d8c,#001d3d8c),url(bilder/himmel.webp) top/max(100%,1100px) auto no-repeat,url(bilder/himmel.webp) bottom/max(100%,1100px) auto no-repeat,var(--nacht)}
+background:linear-gradient(#001d3dcc,#001d3dcc),url(bilder/himmel.webp) top/max(100%,1100px) auto no-repeat,url(bilder/himmel.webp) bottom/max(100%,1100px) auto no-repeat,var(--nacht)}
 a{color:inherit;text-decoration-color:var(--gold);text-underline-offset:.2em;text-decoration-thickness:2px}
 a:hover{text-decoration-thickness:3px}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:4px}
 .blatt :focus-visible{outline-color:var(--tinte)}
+.sprung{position:absolute;left:16px;top:-80px;z-index:1;padding:12px 20px;background:var(--gold);color:var(--nacht);font-weight:700;border-radius:0 0 12px 12px}
+.sprung:focus{top:0;outline-color:var(--creme)}
+main:focus{outline:none}
 header,.breit,.blatt>*,footer{max-width:1120px;margin-inline:auto;padding-inline:20px}
 header{display:flex;justify-content:space-between;align-items:center;padding-block:14px}
 header a{min-height:44px;display:inline-flex;align-items:center}
@@ -51,6 +54,7 @@ ol.quellen li::before{content:counter(q);position:absolute;left:0;top:0;font:27p
 q:lang(de){quotes:"„" "“"}q:lang(en){quotes:"“" "”"}
 .wissen p,.text{max-width:38em}
 .blatt>.text{max-width:1120px}.text>*{max-width:38em}
+.text ul{list-style:disc;padding-left:1.2em;margin-bottom:12px}.text li{margin-bottom:8px}
 .text h2{font-size:25px;margin:30px 0 8px}
 mark{background:#fff0b8;color:inherit;padding:2px 6px}
 .mehr{padding-block:46px 10px}
@@ -60,3 +64,4 @@ footer nav{display:flex;flex-wrap:wrap;gap:0 26px}
 footer nav a{min-height:44px;display:inline-flex;align-items:center}
 @media(min-width:720px){.videos{grid-template-columns:repeat(3,minmax(0,1fr));gap:38px 26px}.videos.klein{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}.klein span{font-size:20px}}
 @media(min-width:820px){.kopf{display:grid;grid-template-columns:420px 1fr;gap:48px;align-items:center}.kopf img{margin:0}.aussagen li{display:grid;grid-template-columns:minmax(0,1fr) 220px;column-gap:44px}.aussagen .ref{margin-top:3px}}
+@media(forced-colors:active){.knopf,.sprung{border:2px solid}}

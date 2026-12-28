@@ -4,39 +4,41 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
-permissions:
-  contents: read
+permissions: {}
 concurrency:
   group: seite-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
-  # Pull Requests: Bau ohne Anschrift, nur als Prüfung
+  # Pull Requests: Bau ohne Anschrift, nur als Prüfung. Ohne Secret und nur mit Leserecht.
   pruefen:
+    name: pruefen
     if: github.event_name == 'pull_request'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version: 24
-      - run: node _bauen.mjs
-      - run: node _pruefen.mjs
-  # main: Die Anschrift kommt erst hier aus dem Secret dazu. Das Artefakt ist öffentlich ladbar und wird deshalb nach dem Veröffentlichen gelöscht.
-  veroeffentlichen:
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
     permissions:
       contents: read
-      pages: write
-      id-token: write
-      actions: write
-    environment:
-      name: github-pages
-      url: ${{ steps.online.outputs.page_url }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 24
+          persist-credentials: false
+      - run: node _bauen.mjs
+      - run: node _pruefen.mjs
+      - run: npm ci --ignore-scripts && npm test
+        working-directory: _test
+  # main: Die Anschrift kommt erst hier aus dem Secret dazu. Dieser Job darf nur lesen und führt keine fremden Pakete aus.
+  bauen:
+    name: bauen
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    outputs:
+      paket: ${{ steps.paket.outputs.artifact_id }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - run: node _bauen.mjs --fertig
         env:
           IMPRESSUM: ${{ secrets.IMPRESSUM }}
@@ -46,10 +48,24 @@ jobs:
         with:
           path: _site
           retention-days: 1
+  # Stellt nur das fertige Paket online. Es ist öffentlich ladbar und wird deshalb danach gelöscht.
+  veroeffentlichen:
+    name: veroeffentlichen
+    needs: bauen
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      pages: write # Seite veröffentlichen
+      id-token: write # Herkunft gegenüber GitHub Pages nachweisen
+      actions: write # Paket danach löschen
+    environment:
+      name: github-pages
+      url: ${{ steps.online.outputs.page_url }}
+    steps:
       - id: online
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
-      - if: always() && steps.paket.outputs.artifact_id
+      - if: always()
         run: gh api -X DELETE "repos/$GITHUB_REPOSITORY/actions/artifacts/$ID"
         env:
           GH_TOKEN: ${{ github.token }}
-          ID: ${{ steps.paket.outputs.artifact_id }}
+          ID: ${{ needs.bauen.outputs.paket }}
