@@ -37,6 +37,7 @@ ul,ol{list-style:none;margin:0;padding:0}
 .kopf h1{margin-top:8px}
 .knopf{display:inline-flex;align-items:center;min-height:48px;padding:8px 22px;margin-top:20px;background:var(--gold);color:var(--nacht);text-decoration:none;border-radius:24px;font-weight:700}
 .knopf:hover{background:#ffd60a}
+.ansehen{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}.ansehen .knopf{margin:0}
 .blatt{background:var(--papier);color:var(--tinte);padding-block:46px 56px}
 section+section{margin-top:54px}
 .quellen{counter-reset:q}
