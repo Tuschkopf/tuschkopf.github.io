@@ -7,7 +7,8 @@ Quellen zu den Videos von [@tuschkopf](https://www.tiktok.com/@tuschkopf), auf D
 - `_quellen.json`: alle Quellen, jede nur einmal.
 - `stil.css`: Farben und Schrift stehen ganz oben.
 - Bilder: Papier auf Weiß ziehen (`colorlevels=rimax=.955:gimax=.94:bimax=.905`), dann verschmelzen sie mit dem Seitenhintergrund.
-- `node _bauen.mjs` schreibt die HTML-Dateien. Sie werden mit eingecheckt, GitHub Pages zeigt `main` direkt an.
-- `_impressum.json` (`name`, `anschrift` als Liste, `mail`) muss vor dem Veröffentlichen da sein.
+- `node _bauen.mjs` baut die Seite nach `_site/`, mit leeren Feldern im Impressum.
+- Name und Anschrift stehen nicht im Repo, sondern im Actions-Secret `IMPRESSUM` (je Zeile: Name, Straße, PLZ und Ort, wenn gewünscht E-Mail). Bei jeder Änderung an `main` baut `.github/workflows/seite.yml` die Seite damit und stellt sie online. Fehlt das Secret, geht nichts online.
+- In den [Pages-Einstellungen](https://github.com/Tuschkopf/tuschkopf.github.io/settings/pages) muss als Quelle „GitHub Actions“ stehen.
 
 Schrift: Literata, SIL Open Font License 1.1.

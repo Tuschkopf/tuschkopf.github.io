@@ -1,10 +1,20 @@
-// Baut alle Seiten aus _themen/*.json und _quellen.json: node _bauen.mjs
-// Das Impressum kommt aus _impressum.json ({"name":"…","anschrift":["…","…"],"mail":"…"}); ohne die Datei bleiben dort leere Felder stehen.
+// Baut alle Seiten aus _themen/*.json und _quellen.json nach _site/: node _bauen.mjs
+// Name und Anschrift kommen aus der Umgebungsvariable IMPRESSUM, je Zeile eine Angabe: Name, Straße, Ort, wenn gewünscht E-Mail.
+// Sie werden nie ausgegeben. Ohne sie bleiben im Impressum leere Felder, mit --fertig bricht der Bau dann ab.
 import fs from "fs";
 const lies = f => JSON.parse(fs.readFileSync(f, "utf8"));
 const Q = lies("_quellen.json"), themen = lies("_reihenfolge.json").map(s => lies(`_themen/${s}.json`));
-const imp = fs.existsSync("_impressum.json") ? lies("_impressum.json") : null;
-if (!imp) console.log("Achtung: _impressum.json fehlt, die Seite ist noch nicht bereit zum Veröffentlichen.");
+const zeilen = (process.env.IMPRESSUM || "").split(/\r?\n/).map(z => z.trim()).filter(Boolean);
+const mail = zeilen.find(z => z.includes("@")), angaben = zeilen.filter(z => z != mail);
+const imp = angaben.length >= 3 && /^\d{5}\s+\S/.test(angaben.at(-1)) ? { name: angaben[0], anschrift: angaben.slice(1), mail } : null;
+if (!imp) {
+  const text = "Das Impressum fehlt oder ist unvollständig: Name, Straße und PLZ mit Ort gehören je in eine eigene Zeile des Secrets IMPRESSUM.";
+  if (process.argv.includes("--fertig")) { console.error(text); process.exit(1); }
+  console.log("Vorschau. " + text);
+}
+fs.rmSync("_site", { recursive: true, force: true });
+fs.mkdirSync("_site/en", { recursive: true });
+for (const d of ["bilder", "schrift", "stil.css"]) fs.cpSync(d, "_site/" + d, { recursive: true });
 const h = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const W = {
   de: { start: "Quellen zu den Videos", intro: "Welches Video hast du gesehen? Tipp auf das Bild, dann siehst du, worauf es sich stützt.", quellen: "Quellen", aussagen: "Welche Aussage woher stammt", wissen: "Gut zu wissen", weitere: "Zum Weiterlesen, im Video nicht genannt", alle: "Andere Videos", video: "Video auf TikTok ansehen", rat: "Die Videos und diese Seite informieren. Sie ersetzen keine Diagnose und keine Behandlung.", imp: "Impressum", dat: "Datenschutz", andere: "English", quelle: "Quelle", von: "Im Original", kanal: "@tuschkopf auf TikTok", titel: "Tuschkopf: Quellen" },
@@ -13,14 +23,13 @@ const W = {
 const seite = (L, datei, titel, text, inhalt, bild) => {
   const w = W[L], r = L == "en" ? "../" : "", o = L == "en" ? "../" : "en/", A = L == "de" ? "en" : "de";
   const nurDe = datei == "impressum.html" || datei == "datenschutz.html";
-  fs.mkdirSync("en", { recursive: true });
-  fs.writeFileSync((L == "en" ? "en/" : "") + datei, `<!DOCTYPE html>
+  fs.writeFileSync("_site/" + (L == "en" ? "en/" : "") + datei, `<!DOCTYPE html>
 <html lang="${L}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${h(titel)}</title>
-<meta name="description" content="${h(text)}">
+<meta name="description" content="${h(text)}">${datei == "impressum.html" ? '\n<meta name="robots" content="noindex">' : ""}
 <meta property="og:title" content="${h(titel)}">
 <meta property="og:description" content="${h(text)}">
 <meta property="og:image" content="https://tuschkopf.github.io/bilder/${bild || "adhs"}.webp">
