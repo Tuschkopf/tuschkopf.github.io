@@ -53,7 +53,7 @@ ol.quellen li::before{content:counter(q);position:absolute;left:0;top:0;font:27p
 .aussagen .ref{font-size:17px;color:var(--leise);margin-top:6px}
 q:lang(de){quotes:"„" "“"}q:lang(en){quotes:"“" "”"}
 .wissen p,.text{max-width:38em}
-.blatt>.text{max-width:1120px}.text>*{max-width:38em}
+.blatt>.text{max-width:1120px}.text>h2:first-child{margin-top:0}.text>*{max-width:38em}
 .text ul{list-style:disc;padding-left:1.2em;margin-bottom:12px}.text li{margin-bottom:8px}
 .text h2{font-size:25px;margin:30px 0 8px}
 mark{background:#fff0b8;color:inherit;padding:2px 6px}
@@ -62,6 +62,33 @@ footer{padding-block:34px 40px;font-size:17px}
 footer p{max-width:40em;margin:0 0 8px}
 footer nav{display:flex;flex-wrap:wrap;gap:0 26px}
 footer nav a{min-height:44px;display:inline-flex;align-items:center}
+header nav{display:flex;align-items:center;gap:4px 22px}
+header .knopf{margin:0;min-height:44px;padding:4px 18px}
+header{flex-wrap:wrap;gap:6px 16px}
+.akut{font-size:20px;border-top:1.5px solid var(--gold);padding-top:22px}
+.akut a{display:inline-block}
+.not{margin-top:28px;padding:24px;border-radius:18px;background:var(--creme);color:var(--tinte)}
+.not :focus-visible{outline-color:var(--tinte)}
+.not h2{margin-bottom:8px}.not p{max-width:44em}
+.rufe{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0}
+.ruf{display:inline-flex;align-items:center;min-height:60px;padding:8px 30px;border-radius:30px;background:#a3121f;color:#fff;font-size:26px;font-weight:700;text-decoration:none}
+.ruf.zwei{background:var(--nacht)}
+.ruf:hover{text-decoration:underline;text-decoration-color:#fff}
+.not .klein{font-size:17px;margin:0}
+.wahl ul{display:flex;flex-wrap:wrap;gap:10px}
+.wahl a{display:inline-flex;align-items:center;min-height:44px;padding:6px 18px;border:1.5px solid var(--nacht);border-radius:22px;text-decoration:none;font-weight:700}
+.wahl a:hover{background:#fff6d6}
+.blatt>section:not(:first-child),.wahl+section{margin-top:54px}
+.stellen{display:grid;gap:0 44px}
+.stellen li{border-top:1px solid var(--linie);padding:20px 0 14px}
+.stellen h3{font-size:21px;margin:0 0 4px}
+.stellen p{margin:0 0 8px;max-width:38em}
+.nummern a{display:inline-flex;align-items:center;min-height:44px;margin-right:22px;font-size:27px;font-weight:700;white-space:nowrap}
+.wege a{display:inline-flex;align-items:center;min-height:44px;margin-right:20px}
+.nurton{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.stand{margin-top:44px;font-size:17px}
+@media(min-width:820px){.stellen{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:720px){.videos{grid-template-columns:repeat(3,minmax(0,1fr));gap:38px 26px}.videos.klein{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}.klein span{font-size:20px}}
 @media(min-width:820px){.kopf{display:grid;grid-template-columns:420px 1fr;gap:48px;align-items:center}.kopf img{margin:0}.aussagen li{display:grid;grid-template-columns:minmax(0,1fr) 220px;column-gap:44px}.aussagen .ref{margin-top:3px}}
-@media(forced-colors:active){.knopf,.sprung{border:2px solid}}
+@media(forced-colors:active){.knopf,.ruf,.sprung{border:2px solid}}
+@media(max-width:480px){header{gap:6px 10px}header nav{gap:4px 14px}.marke{gap:9px;font-size:22px}.marke img{width:36px;height:36px}header .knopf{padding:4px 14px}}
