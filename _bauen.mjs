@@ -1,12 +1,13 @@
 // Baut alle Seiten aus _themen/*.json und _quellen.json nach _site/: node _bauen.mjs
-// Name und Anschrift kommen aus der Umgebungsvariable IMPRESSUM, je Zeile eine Angabe: Name, Straße, Ort (ein Markenname darf in einer eigenen Zeile davor oder danach stehen), dazu E-Mail und Telefon in beliebiger Reihenfolge.
+// Name und Anschrift kommen aus der Umgebungsvariable IMPRESSUM, je Zeile eine Angabe: Name, Straße, Ort (ein Markenname darf in einer eigenen Zeile davor oder danach stehen), dazu E-Mail, Telefon und, falls vergeben, „USt-IdNr.: DE…“ oder „W-IdNr.: DE…“ in beliebiger Reihenfolge.
 // Sie werden nie ausgegeben. Ohne sie bleiben im Impressum leere Felder, mit --fertig bricht der Bau dann ab.
 import fs from "fs";
 const lies = f => JSON.parse(fs.readFileSync(f, "utf8"));
 const Q = lies("_quellen.json"), H = lies("_hilfe.json"), themen = lies("_reihenfolge.json").map(s => lies(`_themen/${s}.json`));
 const zeilen = (process.env.IMPRESSUM || "").split(/\r?\n/).map(z => z.trim()).filter(Boolean);
 const mail = zeilen.find(z => z.includes("@"))?.replace(/^e-?mail:?\s*/i, ""), tel = zeilen.map(z => z.replace(/^(tel\S*|mobil):?\s*/i, "")).find(z => /^[+0][\d\s/()-]{6,}$/.test(z));
-const angaben = zeilen.filter(z => !z.includes("@") && !(tel && z.endsWith(tel)));
+const ids = zeilen.filter(z => /^(ust|umsatzsteuer|w-?id|wirtschafts)\S*/i.test(z) && /DE\s?\d{9}(-\d{5})?$/.test(z)); // USt-IdNr. oder W-IdNr.
+const angaben = zeilen.filter(z => !ids.includes(z) && !z.includes("@") && !(tel && z.endsWith(tel)));
 const imp = angaben.length >= 3 && /^\d{5}\s+\S/.test(angaben.at(-1)) ? { zeilen: angaben, name: angaben.slice(0, -2).find(z => !/lunnoki|tuschkopf|c\/o/i.test(z)) || angaben[0], mail, tel } : null; // name: die Person, nicht die Marke
 if (!imp) {
   const text = "Das Impressum fehlt oder ist unvollständig: Name, Straße und PLZ mit Ort gehören je in eine eigene Zeile des Secrets IMPRESSUM.";
@@ -164,7 +165,7 @@ seite("de", "impressum.html", "Impressum · Tuschkopf", "Impressum", `<div class
 <p>${imp ? imp.zeilen.map(v).join("<br>") : ["Vor- und Nachname", "Straße und Hausnummer", "PLZ und Ort"].map(leer).join("<br>")}</p>
 ${imp?.mail || imp?.tel || !imp ? `<h2>Kontakt</h2>
 <p>${[imp ? imp.mail && `E-Mail: <a href="${v("mailto:" + imp.mail)}">${v(imp.mail)}</a>` : `E-Mail: ${leer("Adresse")}`, imp?.tel && `Telefon: <a href="${v("tel:" + imp.tel.replace(/[^+\d]/g, ""))}">${v(imp.tel)}</a>`].filter(Boolean).join("<br>")}</p>` : ""}
-<h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
+${imp && ids.length ? `<h2>Steuerliche Angaben</h2>\n<p>${ids.map(v).join("<br>")}</p>\n` : ""}<h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
 <p>${imp ? v(imp.name) : leer("Vor- und Nachname")}, Anschrift wie oben</p>
 <h2>Geltungsbereich</h2>
 <p>Dieses Impressum gilt für diese Webseite und für meine Kanäle:</p>

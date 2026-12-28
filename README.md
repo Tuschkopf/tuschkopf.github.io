@@ -21,7 +21,7 @@ Die Seite informiert. Sie ersetzt keine Diagnose und keine Behandlung.
 - `stil.css`: Farben und Schrift stehen ganz oben.
 - Bilder: die Motive der Titelcover im Lunnoki-Stil, freigestellt mit durchsichtigem Grund. Sie liegen auf dem Nachthimmel `bilder/himmel.webp`.
 - `node _bauen.mjs` baut die Seite nach `_site/`, mit leeren Feldern im Impressum.
-- Name und Anschrift stehen nicht im Repo, sondern im Actions-Secret `IMPRESSUM` (je Zeile: Name, Straße, PLZ und Ort, E-Mail, wenn gewünscht Telefon). Bei jeder Änderung an `main` baut `.github/workflows/seite.yml` die Seite damit und stellt sie online. Fehlt das Secret, geht nichts online.
+- Name und Anschrift stehen nicht im Repo, sondern im Actions-Secret `IMPRESSUM` (je Zeile: Name, Straße, PLZ und Ort, E-Mail, Telefon, falls vergeben auch `USt-IdNr.: DE…` oder `W-IdNr.: DE…`). Bei jeder Änderung an `main` baut `.github/workflows/seite.yml` die Seite damit und stellt sie online. Fehlt das Secret, geht nichts online.
 - `_ki-bots.txt` nennt die KI-Bots, die das Impressum laut `robots.txt` nicht abrufen sollen (Grundlage: [ai.robots.txt](https://github.com/ai-robots-txt/ai.robots.txt), Stand 28. Dezember 2026). Suchmaschinen stehen absichtlich nicht darin, sie sollen das `noindex` auf der Seite lesen können.
 - In den [Pages-Einstellungen](https://github.com/Tuschkopf/tuschkopf.github.io/settings/pages) muss als Quelle „GitHub Actions“ stehen. Dort ist auch die Adresse `tuschkopf.lunnoki.de` eingetragen, eine `CNAME`-Datei ist nicht nötig. Die alte Adresse `tuschkopf.github.io` leitet weiter.
 
