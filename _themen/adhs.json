@@ -1,0 +1,16 @@
+{"slug":"adhs","video":{"de":"https://www.tiktok.com/@tuschkopf/video/7724282904704077078"},
+"titel":{"de":"ADHS bei Erwachsenen","en":"ADHD in adults"},
+"satz":{"de":"Von außen ruhig, innen laut: ADHS sieht bei Erwachsenen oft anders aus als bei Kindern.","en":"Calm on the outside, loud on the inside: ADHD in adults often looks different than in children."},
+"bild":{"de":"Gemalt: Eine Frau sitzt still mit einer Tasse am Tisch.","en":"Painting: a woman sits quietly at a table with a mug."},
+"quellen":["nimh","gesundbund","gesundheitgv","faraone","karasavva"],
+"aussagen":[
+{"de":"Bei Erwachsenen sieht man oft wenig, viele spüren aber eine innere Unruhe.","en":"In adults there is often little to see, but many feel an inner restlessness.","q":["gesundbund"],"zitat":"verspüren aber häufig eine innere Unruhe oder Rastlosigkeit"},
+{"de":"Aufgaben, Schlüssel, Termine: Das kennt fast jeder mal.","en":"Tasks, keys, appointments: almost everyone knows this sometimes.","q":["nimh"],"zitat":"Many people show some of these behaviors some of the time"},
+{"de":"Für eine Diagnose muss es mehrere Lebensbereiche stören und schon in der Kindheit begonnen haben.","en":"For a diagnosis it has to affect several areas of life and to have started in childhood.","q":["nimh"],"zitat":"at least two areas of life; starting before age 12"},
+{"de":"Etwa zwei bis drei von hundert Erwachsenen haben ADHS.","en":"About two to three in a hundred adults have ADHD.","q":["faraone"],"mehr":{"de":"2,5 Prozent, eine weitere dort genannte Schätzung liegt bei 2,8 Prozent.","en":"2.5 percent; another estimate cited there is 2.8 percent."}},
+{"de":"Frauen bekommen die Diagnose oft später.","en":"Women often get the diagnosis later.","q":["gesundheitgv"],"zitat":"bei Frauen häufiger später diagnostiziert wird als bei Männern"},
+{"de":"In den hundert meistgesehenen TikToks zu ADHS passte weniger als die Hälfte der Aussagen über Symptome.","en":"In the hundred most viewed TikToks about ADHD, fewer than half of the claims about symptoms matched the diagnostic manual.","q":["karasavva"],"zitat":"fewer than 50% of the claims about ADHD symptoms were judged to align with the Diagnostic and Statistical Manual"},
+{"de":"Schlafstörungen oder eine Depression können ähnlich aussehen.","en":"Sleep problems or depression can look similar.","q":["gesundbund","gesundheitgv"]},
+{"de":"Klären kann das eine Praxis für Psychiatrie oder Psychotherapie, im Gespräch.","en":"A psychiatric or psychotherapy practice can find out, in conversation with you.","q":["gesundbund","faraone"]},
+{"de":"ADHS lässt sich behandeln: mit Medikamenten, Psychotherapie oder beidem.","en":"ADHD can be treated: with medication, psychotherapy or both.","q":["gesundbund"],"zitat":"können eine Psychotherapie und/oder Medikamente helfen"}],
+"wissen":[]}

@@ -1,0 +1,15 @@
+{"slug":"waiting-mode","video":{},
+"titel":{"de":"Waiting Mode","en":"Waiting mode"},
+"satz":{"de":"Um drei ist der Termin, und der ganze Tag ist weg? Was Studien dazu hergeben und was noch offen ist.","en":"One appointment at three, and the whole day is gone? What studies can tell us, and what is still open."},
+"bild":{"de":"Gemalt: Eine Frau sitzt wartend im Sessel und denkt an einen Termin.","en":"Painting: a woman waits in an armchair, thinking of an appointment."},
+"quellen":["ellis","whitington","tonietto","osu","marx","mette"],
+"aussagen":[
+{"de":"Waiting Mode heißt: innerlich in Bereitschaft sein und sich kaum auf anderes konzentrieren können.","en":"Waiting mode means being on standby inside and hardly able to focus on anything else.","q":["ellis"],"zitat":"a state of mental standby before an upcoming event, where focusing on anything else becomes difficult, sometimes even impossible"},
+{"de":"Viele Menschen mit ADHS berichten davon.","en":"Many people with ADHD report it.","q":["whitington"],"mehr":{"de":"Das sind Erfahrungsberichte, keine gemessene Häufigkeit.","en":"These are personal accounts, not a measured frequency."}},
+{"de":"Es ist kein Fachbegriff und kein offizielles Symptom.","en":"It is not a clinical term and not an official symptom.","q":["whitington","ellis"],"zitat":"isn't an officially documented symptom of ADHD"},
+{"de":"In acht Studien fühlte sich die Zeit vor einem Termin kürzer an. Um ADHS ging es dabei nicht.","en":"In eight studies, the time before an appointment felt shorter. They were not about ADHD.","q":["tonietto"]},
+{"de":"158 Studierende hatten etwa fünf Minuten für sich. Mit einem Termin danach schafften sie im Schnitt 1,9 statt 2,4 Dinge.","en":"158 students had about five minutes to themselves. With something coming up, they got 1.9 things done on average instead of 2.4.","q":["osu"]},
+{"de":"Eine Auswertung von 55 Studien fand: Menschen mit ADHS schätzen Zeit ungenauer ein.","en":"A review of 55 studies found that people with ADHD judge time less accurately.","q":["marx"],"mehr":{"de":"Es ging nicht nur um Erwachsene.","en":"It was not only about adults."}},
+{"de":"Bei Erwachsenen sind die Ergebnisse gemischt.","en":"In adults, results are mixed.","q":["mette"]},
+{"de":"Tipps: Termine früh legen, den Tag in kleine Blöcke teilen, mehrere Wecker stellen.","en":"Tips: schedule appointments early, split the day into small blocks, set several alarms.","q":["ellis"],"mehr":{"de":"Tipps einer Forscherin, keine geprüfte Behandlung.","en":"Tips from a researcher, not a tested treatment."}}],
+"wissen":[{"de":"Der Waiting Mode selbst ist bisher kaum direkt untersucht. Ob die ungenaue Zeitschätzung ihn erklärt, ist offen.","en":"Waiting mode itself has hardly been studied directly. Whether inaccurate time judgement explains it is an open question."}]}

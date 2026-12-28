@@ -1,0 +1,55 @@
+name: Seite
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: seite-${{ github.ref }}
+jobs:
+  # Pull Requests: Bau ohne Anschrift, nur als Prüfung
+  pruefen:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - run: node _bauen.mjs
+      - run: node _pruefen.mjs
+  # main: Die Anschrift kommt erst hier aus dem Secret dazu. Das Artefakt ist öffentlich ladbar und wird deshalb nach dem Veröffentlichen gelöscht.
+  veroeffentlichen:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+      actions: write
+    environment:
+      name: github-pages
+      url: ${{ steps.online.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - run: node _bauen.mjs --fertig
+        env:
+          IMPRESSUM: ${{ secrets.IMPRESSUM }}
+      - run: node _pruefen.mjs
+      - id: paket
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: _site
+          retention-days: 1
+      - id: online
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+      - if: always() && steps.paket.outputs.artifact_id
+        run: gh api -X DELETE "repos/$GITHUB_REPOSITORY/actions/artifacts/$ID"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ID: ${{ steps.paket.outputs.artifact_id }}
