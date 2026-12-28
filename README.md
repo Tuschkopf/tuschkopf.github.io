@@ -1,16 +1,16 @@
 # Tuschkopf: Quellen zu den Videos
 
-[![Gemalte Szenen vor einem Nachthimmel: Zwei Menschen unterhalten sich, eine Frau arbeitet im Lichtkegel am Laptop](bilder/vorschau.jpg)](https://tuschkopf.github.io)
+[![Gemalte Szenen vor einem Nachthimmel: Zwei Menschen unterhalten sich, eine Frau arbeitet im Lichtkegel am Laptop](bilder/vorschau.jpg)](https://tuschkopf.lunnoki.de)
 
-**[tuschkopf.github.io](https://tuschkopf.github.io)** ist die Seite zum TikTok-Kanal [@tuschkopf](https://www.tiktok.com/@tuschkopf). Der Kanal erklärt mentale Gesundheit mit gemalten Videos, zum Beispiel ADHS bei Erwachsenen, Body Doubling oder Hyperfokus. Hier steht, worauf sich jedes Video stützt.
+**[tuschkopf.lunnoki.de](https://tuschkopf.lunnoki.de)** ist die Seite zum TikTok-Kanal [@tuschkopf](https://www.tiktok.com/@tuschkopf). Der Kanal erklärt mentale Gesundheit mit gemalten Videos, zum Beispiel ADHS bei Erwachsenen, Body Doubling oder Hyperfokus. Hier steht, worauf sich jedes Video stützt.
 
 - **Quellen:** Zu jeder Aussage gibt es die Quelle, oft mit dem Satz aus dem Original. Dabei steht auch, was nur in der Zusammenfassung gelesen wurde und wo Studien sich nicht einig sind.
-- **[Hilfe finden](https://tuschkopf.github.io/hilfe.html):** Notruf, Krisentelefone, Hilfe bei Gewalt, Therapie und Selbsthilfe, für Deutschland, Österreich und die Schweiz.
+- **[Hilfe finden](https://tuschkopf.lunnoki.de/hilfe.html):** Notruf, Krisentelefone, Hilfe bei Gewalt, Therapie und Selbsthilfe, für Deutschland, Österreich und die Schweiz.
 - **Für alle nutzbar:** auf Deutsch und Englisch, barrierearm, ohne Cookies, Werbung und Besucherzählung.
 
 Die Seite informiert. Sie ersetzt keine Diagnose und keine Behandlung.
 
-*In English: sources for the mental health videos by [@tuschkopf](https://www.tiktok.com/@tuschkopf), plus a page with helplines. Read it at [tuschkopf.github.io/en](https://tuschkopf.github.io/en/).*
+*In English: sources for the mental health videos by [@tuschkopf](https://www.tiktok.com/@tuschkopf), plus a page with helplines. Read it at [tuschkopf.lunnoki.de/en](https://tuschkopf.lunnoki.de/en/).*
 
 ## Inhalte pflegen
 
@@ -22,7 +22,7 @@ Die Seite informiert. Sie ersetzt keine Diagnose und keine Behandlung.
 - Bilder: die Motive der Titelcover im Lunnoki-Stil, freigestellt mit durchsichtigem Grund. Sie liegen auf dem Nachthimmel `bilder/himmel.webp`.
 - `node _bauen.mjs` baut die Seite nach `_site/`, mit leeren Feldern im Impressum.
 - Name und Anschrift stehen nicht im Repo, sondern im Actions-Secret `IMPRESSUM` (je Zeile: Name, Straße, PLZ und Ort, E-Mail, wenn gewünscht Telefon). Bei jeder Änderung an `main` baut `.github/workflows/seite.yml` die Seite damit und stellt sie online. Fehlt das Secret, geht nichts online.
-- In den [Pages-Einstellungen](https://github.com/Tuschkopf/tuschkopf.github.io/settings/pages) muss als Quelle „GitHub Actions“ stehen.
+- In den [Pages-Einstellungen](https://github.com/Tuschkopf/tuschkopf.github.io/settings/pages) muss als Quelle „GitHub Actions“ stehen. Dort ist auch die Adresse `tuschkopf.lunnoki.de` eingetragen, eine `CNAME`-Datei ist nicht nötig. Die alte Adresse `tuschkopf.github.io` leitet weiter.
 
 ## Sicherheit und Barrierefreiheit
 
