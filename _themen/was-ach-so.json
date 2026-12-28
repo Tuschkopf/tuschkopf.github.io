@@ -1,0 +1,18 @@
+{"slug":"was-ach-so","video":{},
+"titel":{"de":"Was? Ach so!","en":"What? Oh, right!"},
+"satz":{"de":"Du fragst „Was?“ und hast es im selben Moment verstanden? Was Studien dazu zeigen.","en":"You ask “what?” and understand it in the same moment? What studies show."},
+"bild":{"de":"Gemalt: Ein Mann erzählt etwas, eine Frau schaut fragend.","en":"Painting: a man is talking, a woman looks puzzled."},
+"quellen":["adda","cowan","lemel","nhs"],
+"aussagen":[
+{"de":"„Was?“ fragen und es doch verstanden haben: Oft heißt das verzögerte Hörverarbeitung.","en":"Asking “what?” and having understood after all: this is often called delayed auditory processing.","q":["adda"],"zitat":"Asking “what?” moments after someone speaks, even though you heard them","mehr":{"de":"ADDA ist ein ADHS-Verband. Das ist eine Beschreibung, keine Messung.","en":"ADDA is an ADHD association. This is a description, not a measurement."}},
+{"de":"Das Gehirn hält Gehörtes ein paar Sekunden fest.","en":"The brain holds on to what you hear for a few seconds.","q":["cowan"],"mehr":{"de":"Etwa 4 Sekunden in einem Versuch von Darwin, Turvey und Crowder (1972), nachgelesen bei Cowan.","en":"About 4 seconds in an experiment by Darwin, Turvey and Crowder (1972), as reported by Cowan."}},
+{"de":"46 junge Erwachsene hörten Wörter im Stimmengewirr, 24 davon mit ADHS.","en":"46 young adults listened to words among other voices, 24 of them with ADHD.","q":["lemel"]},
+{"de":"Mit ADHS waren sie 140 Millisekunden langsamer, wenn sie sich viel merken mussten.","en":"With ADHD they were 140 milliseconds slower when they had to remember a lot.","q":["lemel"],"zitat":"less accurate and slowed by 140ms"},
+{"de":"An den Ohren lag es nicht: Alle hörten normal.","en":"Their ears were not the reason: everyone had normal hearing.","q":["lemel"]},
+{"de":"Was helfen kann: weniger Hintergrundgeräusche, sich ansehen, mit anderen Worten wiederholen.","en":"What can help: less background noise, facing each other, repeating in other words.","q":["nhs"],"mehr":{"de":"Die Tipps gelten der Hörverarbeitungsstörung (APD).","en":"The tips are meant for auditory processing disorder (APD)."}},
+{"de":"Wenn es dich belastet, lass es ärztlich abklären.","en":"If it troubles you, see a doctor about it.","q":["nhs"]}],
+"wissen":[
+{"de":"Dass das kurze Festhalten erklärt, warum man doch antworten kann, ist eine eigene Schlussfolgerung. Eine Studie zu genau dieser Situation habe ich nicht gefunden.","en":"That this brief hold explains why you can answer after all is my own conclusion. I found no study on exactly this situation."},
+{"de":"140 Millisekunden sind etwa eine Silbe, also viel kürzer als der Moment zwischen „Was?“ und „Ach so!“.","en":"140 milliseconds is about one syllable, much shorter than the moment between “what?” and “oh, right!”."},
+{"de":"Die Studienlage zum Verstehen im Lärm ist gemischt, und die Gruppen sind klein. Eine Hörverarbeitungsstörung ist eine eigene Diagnose und nicht dasselbe wie ADHS.","en":"Findings on understanding speech in noise are mixed, and the groups are small. Auditory processing disorder is a diagnosis of its own and not the same as ADHD.","q":["taitelbaum","blomberg","hhf"]}],
+"weitere":["taitelbaum","blomberg","hhf"]}

@@ -1,0 +1,250 @@
+{
+ "nimh": {
+  "kurz": "NIMH 2024",
+  "titel": "ADHD in Adults: 4 Things to Know",
+  "wer": {
+   "de": "National Institute of Mental Health (USA), 2024. Auf Englisch",
+   "en": "National Institute of Mental Health (USA), 2024"
+  },
+  "link": "https://www.nimh.nih.gov/health/publications/adhd-what-you-need-to-know"
+ },
+ "gesundbund": {
+  "kurz": "gesund.bund.de",
+  "titel": "ADHS: Symptome, Ursachen und Behandlung",
+  "wer": {
+   "de": "gesund.bund.de, Bundesministerium für Gesundheit, Stand Oktober 2022",
+   "en": "gesund.bund.de, German Federal Ministry of Health, as of October 2022. In German"
+  },
+  "link": "https://gesund.bund.de/adhs"
+ },
+ "gesundheitgv": {
+  "kurz": "gesundheit.gv.at",
+  "titel": "ADHS bei Erwachsenen",
+  "wer": {
+   "de": "Gesundheitsportal Österreich",
+   "en": "Austrian public health portal. In German"
+  },
+  "link": "https://www.gesundheit.gv.at/krankheiten/psyche/adhs/erwachsene.html"
+ },
+ "faraone": {
+  "kurz": "Faraone et al. 2021",
+  "titel": "The World Federation of ADHD International Consensus Statement: 208 Evidence-based Conclusions about the Disorder",
+  "wer": "Faraone et al. 2021, Neuroscience & Biobehavioral Reviews",
+  "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8328933/",
+  "hinweis": {
+   "de": "Gelesen: der erste Teil mit der Übersichtstabelle.",
+   "en": "Read: the first part with the overview table."
+  }
+ },
+ "karasavva": {
+  "kurz": "Karasavva et al. 2025",
+  "titel": "A double-edged hashtag: Evaluation of #ADHD-related TikTok content and its associations with perceptions of ADHD",
+  "wer": "Karasavva et al. 2025, PLOS ONE",
+  "link": "https://doi.org/10.1371/journal.pone.0319335",
+  "hinweis": {
+   "de": "Gelesen: nur die Zusammenfassung.",
+   "en": "Read: the abstract only."
+  }
+ },
+ "eagle": {
+  "kurz": "Eagle et al. 2024",
+  "titel": "“It Was Something I Naturally Found Worked and Heard About Later”: An Investigation of Body Doubling with Neurodivergent Participants",
+  "wer": "Eagle, Baltaxe-Admony & Ringland 2024, ACM Transactions on Accessible Computing",
+  "link": "https://doi.org/10.1145/3689648"
+ },
+ "ara": {
+  "kurz": "Ara et al. 2026",
+  "titel": "You Are Not Alone: Designing Body Doubling for ADHD in Virtual Reality",
+  "wer": {
+   "de": "Ara et al., erste Fassung 2025, zweite Fassung Dezember 2026. Vorabdruck auf arXiv, noch nicht in einer Fachzeitschrift erschienen",
+   "en": "Ara et al., first version 2025, second version December 2026. Preprint on arXiv, not yet published in a journal"
+  },
+  "link": "https://arxiv.org/abs/2509.12153",
+  "hinweis": {
+   "de": "Gelesen: die erste Fassung ganz, von der zweiten die Zusammenfassung.",
+   "en": "Read: the first version in full, the abstract of the second."
+  }
+ },
+ "born": {
+  "kurz": "Born 2024",
+  "titel": "The Effects of Accountability and Body Doubling on Productivity for People With Attention Deficits",
+  "wer": {
+   "de": "Born 2024, Masterarbeit, Lamar University",
+   "en": "Born 2024, master's thesis, Lamar University"
+  },
+  "link": "https://www.proquest.com/docview/3147821715",
+  "hinweis": {
+   "de": "Nicht selbst gelesen, die Arbeit ist kostenpflichtig. Das Ergebnis stammt aus Ara et al. (2025).",
+   "en": "Not read myself, the thesis is behind a paywall. The result is taken from Ara et al. (2025)."
+  }
+ },
+ "chadd": {
+  "kurz": "CHADD 2022",
+  "titel": "Could a Body Double Help You Increase Your Productivity?",
+  "wer": {
+   "de": "CHADD, ADHD Weekly, 21. April 2022",
+   "en": "CHADD, ADHD Weekly, 21 April 2022"
+  },
+  "link": "https://chadd.org/adhd-weekly/could-a-body-double-help-you-increase-your-productivity/"
+ },
+ "ellis": {
+  "kurz": "Ellis 2026",
+  "titel": "Do you lose your whole day to one appointment? ‘Waiting mode’ may be why",
+  "wer": {
+   "de": "Rebecca Ellis, Swansea University, in The Conversation, 12. Juni 2026",
+   "en": "Rebecca Ellis, Swansea University, in The Conversation, 12 June 2026"
+  },
+  "link": "https://theconversation.com/do-you-lose-your-whole-day-to-one-appointment-waiting-mode-may-be-why-280608"
+ },
+ "whitington": {
+  "kurz": "Healthline 2024",
+  "titel": "ADHD Waiting Mode: Definition, How to Deal, and More",
+  "wer": {
+   "de": "Rayne Whitington, Healthline, 13. September 2024",
+   "en": "Rayne Whitington, Healthline, 13 September 2024"
+  },
+  "link": "https://www.healthline.com/health/adhd/adhd-waiting-mode"
+ },
+ "tonietto": {
+  "kurz": "Tonietto et al. 2019",
+  "titel": "When an Hour Feels Shorter: Future Boundary Tasks Alter Consumption by Contracting Time",
+  "wer": "Tonietto, Malkoc & Nowlis 2019, Journal of Consumer Research",
+  "link": "https://doi.org/10.1093/jcr/ucy043",
+  "hinweis": {
+   "de": "Gelesen: nur die Zusammenfassung.",
+   "en": "Read: the abstract only."
+  }
+ },
+ "osu": {
+  "kurz": "Ohio State News 2018",
+  "titel": "Why an upcoming appointment makes us less productive",
+  "wer": {
+   "de": "Ohio State News, 23. Mai 2018. Bericht der Universität über die Studie von Tonietto et al.",
+   "en": "Ohio State News, 23 May 2018. The university's report on the study by Tonietto et al."
+  },
+  "link": "https://news.osu.edu/why-an-upcoming-appointment-makes-us-less-productive/"
+ },
+ "marx": {
+  "kurz": "Marx et al. 2021",
+  "titel": "Meta-analysis: Altered Perceptual Timing Abilities in Attention-Deficit/Hyperactivity Disorder",
+  "wer": "Marx et al. 2021, Journal of the American Academy of Child & Adolescent Psychiatry",
+  "link": "https://eprints.soton.ac.uk/456003",
+  "hinweis": {
+   "de": "Gelesen: nur die Zusammenfassung.",
+   "en": "Read: the abstract only."
+  }
+ },
+ "mette": {
+  "kurz": "Mette 2023",
+  "titel": "Time Perception in Adult ADHD: Findings from a Decade—A Review",
+  "wer": "Mette 2023, International Journal of Environmental Research and Public Health",
+  "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9962130/",
+  "hinweis": {
+   "de": "Gelesen: Zusammenfassung und Einleitung, der Rest in Auszügen.",
+   "en": "Read: abstract and introduction, the rest in excerpts."
+  }
+ },
+ "adda": {
+  "kurz": "ADDA",
+  "titel": "ADHD and Auditory Processing: Understanding the Connection",
+  "wer": "Attention Deficit Disorder Association (ADDA), 2026",
+  "link": "https://add.org/adhd-and-auditory-processing/"
+ },
+ "cowan": {
+  "kurz": "Cowan 2015",
+  "titel": "Sensational Memorability: Working Memory for Things We See, Hear, Feel, or Somehow Sense",
+  "wer": {
+   "de": "Cowan 2015, Buchkapitel. Darin beschrieben: der Versuch von Darwin, Turvey & Crowder 1972",
+   "en": "Cowan 2015, book chapter. It describes the experiment by Darwin, Turvey & Crowder 1972"
+  },
+  "link": "https://memory.psych.missouri.edu/assets/doc/articles/2015/sensational-memorability-cowan-2015-attention-and-performance-chapter.pdf",
+  "hinweis": {
+   "de": "Der Versuch von 1972 wurde nur hier nachgelesen, nicht im Original.",
+   "en": "The 1972 experiment was read about here only, not in the original."
+  }
+ },
+ "lemel": {
+  "kurz": "Lemel et al. 2023",
+  "titel": "Listen up! ADHD slows spoken-word processing in adverse listening conditions: Evidence from eye movements",
+  "wer": "Lemel et al. 2023, Research in Developmental Disabilities",
+  "link": "https://doi.org/10.1016/j.ridd.2022.104401",
+  "hinweis": {
+   "de": "Gelesen: die Zusammenfassung und Auszüge.",
+   "en": "Read: the abstract and excerpts."
+  }
+ },
+ "nhs": {
+  "kurz": "NHS",
+  "titel": "Auditory processing disorder (APD)",
+  "wer": {
+   "de": "NHS, britischer Gesundheitsdienst, geprüft am 31. Juli 2023",
+   "en": "NHS, UK health service, reviewed 31 July 2023"
+  },
+  "link": "https://www.nhs.uk/conditions/auditory-processing-disorder/"
+ },
+ "taitelbaum": {
+  "kurz": "Taitelbaum-Swead et al. 2019",
+  "titel": "Listening effort among adults with and without attention-deficit/hyperactivity disorder",
+  "wer": "Taitelbaum-Swead et al. 2019, Journal of Speech, Language, and Hearing Research",
+  "link": "https://doi.org/10.1044/2019_JSLHR-H-19-0134",
+  "hinweis": {
+   "de": "Gelesen: nur die Zusammenfassung.",
+   "en": "Read: the abstract only."
+  }
+ },
+ "blomberg": {
+  "kurz": "Blomberg et al. 2019",
+  "titel": "Speech Processing Difficulties in Attention Deficit Hyperactivity Disorder",
+  "wer": "Blomberg et al. 2019, Frontiers in Psychology",
+  "link": "https://doi.org/10.3389/fpsyg.2019.01536"
+ },
+ "hhf": {
+  "kurz": "Hearing Health Foundation",
+  "titel": "What Are Auditory Processing Disorders?",
+  "wer": "Hearing Health Foundation",
+  "link": "https://hearinghealthfoundation.org/about-auditory-processing-disorder"
+ },
+ "macdonald": {
+  "kurz": "Macdonald & Lavie 2011",
+  "titel": "Visual perceptual load induces inattentional deafness",
+  "wer": "Macdonald & Lavie 2011, Attention, Perception, & Psychophysics",
+  "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3152714/"
+ },
+ "raveh": {
+  "kurz": "Raveh & Lavie 2015",
+  "titel": "Load-induced inattentional deafness",
+  "wer": "Raveh & Lavie 2015, Attention, Perception, & Psychophysics",
+  "link": "https://doi.org/10.3758/s13414-014-0776-2"
+ },
+ "groen": {
+  "kurz": "Groen et al. 2020",
+  "titel": "Testing the relation between ADHD and hyperfocus experiences",
+  "wer": "Groen et al. 2020, Research in Developmental Disabilities",
+  "link": "https://core.ac.uk/download/519036196.pdf"
+ },
+ "hupfeld": {
+  "kurz": "Hupfeld et al. 2019",
+  "titel": "Living “in the zone”: hyperfocus in adult ADHD",
+  "wer": "Hupfeld, Abagis & Shah 2019, ADHD Attention Deficit and Hyperactivity Disorders",
+  "link": "https://doi.org/10.1007/s12402-018-0272-y",
+  "hinweis": {
+   "de": "Gelesen: nur die Zusammenfassung.",
+   "en": "Read: the abstract only."
+  }
+ },
+ "bowen": {
+  "kurz": "Bowen & Horlin 2026",
+  "titel": "Absorbed, Trapped, or Lost? A Qualitative Investigation of Hyperfocus Experiences in ADHD Adults",
+  "wer": "Bowen & Horlin 2026, Neurodiversity",
+  "link": "https://doi.org/10.1177/27546330261469762"
+ },
+ "oroian": {
+  "kurz": "Oroian et al. 2025",
+  "titel": "Hyperfocus in ADHD: A Misunderstood Cognitive Phenomenon",
+  "wer": {
+   "de": "Oroian, Nechita & Szalontay 2025, European Psychiatry. Kurze Kongresszusammenfassung",
+   "en": "Oroian, Nechita & Szalontay 2025, European Psychiatry. Short conference abstract"
+  },
+  "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12437476/"
+ }
+}

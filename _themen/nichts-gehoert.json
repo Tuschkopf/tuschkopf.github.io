@@ -1,0 +1,14 @@
+{"slug":"nichts-gehoert","video":{},
+"titel":{"de":"Nichts gehört?","en":"Didn't hear a thing?"},
+"satz":{"de":"Jemand spricht mit dir und es kommt gar nichts an? Was Studien dazu zeigen und was noch offen ist.","en":"Someone talks to you and nothing gets through at all? What studies show, and what is still open."},
+"bild":{"de":"Gemalt: Eine Frau liest unter einer Glasglocke, ein Mann spricht sie an.","en":"Painting: a woman reads inside a bubble while a man talks to her."},
+"quellen":["macdonald","nhs"],
+"aussagen":[
+{"de":"Dafür gibt es ein Fachwort: Taubheit durch Unaufmerksamkeit.","en":"There is a term for it: inattentional deafness.","q":["macdonald"]},
+{"de":"Bei einer schwierigen Sehaufgabe überhörten 79 Prozent einen Ton, bei einer leichten 13 Prozent.","en":"During a hard visual task, 79 percent missed a sound; during an easy one, 13 percent.","q":["macdonald"],"mehr":{"de":"Die 13 Prozent sind selbst berechnet: 3 von 24 Personen.","en":"The 13 percent is my own calculation: 3 of 24 people."}},
+{"de":"Ist das Sehen stark beschäftigt, bleibt für Geräusche kaum Aufmerksamkeit übrig.","en":"When your eyes are very busy, little attention is left for sounds.","q":["macdonald","raveh"],"mehr":{"de":"So deuten es die Forscherinnen und Forscher. Eine zweite Arbeit bestätigte den Effekt in vier Versuchen.","en":"This is how the researchers interpret it. A second paper confirmed the effect in four experiments."}},
+{"de":"Getestet wurden Töne, keine Sprache.","en":"The tests used sounds, not speech.","q":["macdonald"]},
+{"de":"Helfen kann, sich beim Sprechen anzusehen.","en":"It can help to face each other when talking.","q":["nhs"],"mehr":{"de":"Der Tipp gilt der Hörverarbeitungsstörung (APD).","en":"The tip is meant for auditory processing disorder (APD)."}},
+{"de":"Wenn es dich belastet, lass es ärztlich abklären.","en":"If it troubles you, see a doctor about it.","q":["nhs"]}],
+"wissen":[{"de":"Ob man mit ADHS öfter etwas überhört, ist offen. Bis zum 27. Dezember 2026 habe ich keine Studie gefunden, die das direkt prüft.","en":"Whether people with ADHD miss things more often is an open question. As of 27 December 2026 I had found no study that tests it directly."}],
+"weitere":["raveh"]}
