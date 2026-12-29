@@ -15,7 +15,7 @@ Die Seite informiert. Sie ersetzt keine Diagnose und keine Behandlung.
 ## Inhalte pflegen
 
 - `_themen/<slug>.json`: ein Video mit Aussagen und Belegen. Neues Video: Datei anlegen, Slug in `_reihenfolge.json` eintragen, Bild als `bilder/<slug>.webp` (900 × 840) ablegen.
-- `video.de` und `video.en` in der Themendatei: Link zum Video. `youtube.de` und `youtube.en` sind die Links zu YouTube (`https://www.youtube.com/shorts/…`). Ohne Link fehlt nur der Knopf.
+- `video.de` und `video.en` in der Themendatei: Link zum Video. `youtube.de` und `youtube.en` sind die Links zu YouTube (`https://www.youtube.com/shorts/…`), `instagram.de` und `instagram.en` die zu Instagram (`https://www.instagram.com/reel/…/`). Ohne Link fehlt nur der Knopf.
 - `_quellen.json`: alle Quellen, jede nur einmal.
 - `_hilfe.json`: die Hilfeseite. Eine Nummer kommt nur hinein, wenn sie beim Anbieter oder auf einer amtlichen Seite nachgelesen ist, danach `stand` anpassen. Mindestens alle drei Monate neu prüfen.
 - `stil.css`: Farben und Schrift stehen ganz oben.
